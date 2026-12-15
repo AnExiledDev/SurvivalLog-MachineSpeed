@@ -255,7 +255,7 @@ internal static class FridgeStrengthPatch
     /// </summary>
     private static Config_Furniture? FridgeRowOf(ItemData item, int frame)
     {
-        var owner = item._OwnerId_k__BackingField;
+        var owner = item._ownerId;
 
         FridgesThisFrame.Use(frame);
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.6
+
+- Fixed: on Survival Log 1.1.22650, CompostOutput and FridgeStrength stopped working.
+- Made for Survival Log 1.1.22650.
+
 ## 0.9.5
 
 - Small speed up: the mod reads the time and the frame in a cheaper way.

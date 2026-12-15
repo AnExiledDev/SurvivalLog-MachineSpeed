@@ -287,7 +287,7 @@ internal static class CompostOutputPatch
 
             if (__instance == null || item == null || config == null || _output.IsGameAmount) return;
 
-            var bin = item._OwnerId_k__BackingField;
+            var bin = item._ownerId;
 
             if (!IsBin(__instance, bin) || !__instance.TryGetCompostTierProduct(bin, item, config, out var product) || product <= 0) return;
 
