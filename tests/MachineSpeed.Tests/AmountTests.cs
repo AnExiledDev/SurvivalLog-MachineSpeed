@@ -243,3 +243,43 @@ public class AmountsTests
         Assert.Equal(3f, Amounts.Reapply(6f, 2f, Multiplier.GameAmount), 5);
     }
 }
+
+public class ShredPayoutTests
+{
+    [Fact]
+    public void A_single_item_that_is_gone_after_the_shred_was_paid_out()
+    {
+        Assert.True(ShredPayout.IsPaidOut(countBefore: 1, countAfter: null));
+    }
+
+    [Fact]
+    public void A_stack_with_one_fewer_left_was_paid_out()
+    {
+        // Since Survival Log 1.2 the shredder takes one off a stack and leaves the rest in place.
+        Assert.True(ShredPayout.IsPaidOut(countBefore: 5, countAfter: 4));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(5)]
+    public void An_item_left_as_it_was_did_not_fit_and_was_not_paid_out(int count)
+    {
+        Assert.False(ShredPayout.IsPaidOut(countBefore: count, countAfter: count));
+    }
+
+    [Fact]
+    public void Shredding_a_stack_at_one_and_a_half_gives_one_then_two()
+    {
+        var carry = new RemainderCarry<int>();
+        var output = Multiplier.From(1.5f, 0.1f, 100f);
+        var got = new int[4];
+
+        for (var i = 0; i < got.Length; i++)
+        {
+            got[i] = carry.Peek(7, 1, output);
+            if (ShredPayout.IsPaidOut(countBefore: 5 - i, countAfter: 4 - i)) carry.Take(7, 1, output);
+        }
+
+        Assert.Equal(new[] { 1, 2, 1, 2 }, got);
+    }
+}

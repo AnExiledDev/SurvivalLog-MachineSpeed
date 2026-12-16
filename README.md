@@ -47,6 +47,7 @@ All settings are listed in [CONFIG.md](CONFIG.md).
 - If you set `PlantGrowth` back to 1 between games, plants planted at another speed keep that speed until harvest. Setting it back to 1 while you play moves them back to normal speed.
 - In a cold room, a fridge uses whichever is colder, the room or the fridge. `FridgeStrength` doesn't stack with the cold of the room.
 - With `EquipmentWear` changed, the wear line in the wave report still shows the normal amount of wear.
+- With `EquipmentWear` changed, a hit on a defense device also takes that much more or less off its electric shield.
 - With `CompostOutput` above 1, any compost that doesn't fit in the bin is lost.
 - The Ration Press panel shows the normal output, without `RationPressOutput`. The batch still gives you the bigger amount.
 - A rushed job also shows its done notice.
@@ -54,7 +55,7 @@ All settings are listed in [CONFIG.md](CONFIG.md).
 
 ## Requirements
 
-- Survival Log 1.1.22650. A game update can break the mod until it is updated.
+- Survival Log 1.2.24311. A game update can break the mod until it is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.
 - Optional: Day Length, for `FollowDayLength`.

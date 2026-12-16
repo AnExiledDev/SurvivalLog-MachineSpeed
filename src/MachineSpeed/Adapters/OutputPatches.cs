@@ -29,6 +29,7 @@ internal static class ShredderOutputPatch
     private static FirstUse _first = FirstUse.Silent;
     private static bool _isSettling;
     private static long _shreddedItemId;
+    private static int _countBefore;
 
     public static void Apply(PatchKit hooks, ModLog log)
     {
@@ -80,6 +81,7 @@ internal static class ShredderOutputPatch
         {
             PaidOut.Clear();
             _shreddedItemId = __instance?._shredderComp?.HeadItemId ?? 0;
+            _countBefore = _shreddedItemId == 0 ? 0 : GameSingleton.Existing<BattleLogicWorld>()?._ItemManager?.GetItemData(_shreddedItemId)?.ItemCount ?? 0;
             _isSettling = _shreddedItemId != 0;
         }
         catch (Exception ex)
@@ -89,13 +91,13 @@ internal static class ShredderOutputPatch
         }
     }
 
-    /// <summary>A shred that did not fit is tried again later with the same fractions, so only a finished one uses them up.</summary>
+    /// <summary>A shred that did not fit is tried again later with the same fractions, so only a paid out one uses them up.</summary>
     private static void EndSettle()
     {
         try
         {
             var items = _isSettling ? GameSingleton.Existing<BattleLogicWorld>()?._ItemManager : null;
-            var isPaidOut = items != null && items.GetItemData(_shreddedItemId) == null;
+            var isPaidOut = items != null && ShredPayout.IsPaidOut(_countBefore, items.GetItemData(_shreddedItemId)?.ItemCount);
 
             if (!isPaidOut) return;
 
@@ -328,7 +330,7 @@ internal static class CompostOutputPatch
             if (extra <= 0 || productConfig == null) return;
 
             var timeLeft = productConfig.Life <= 0 ? -1 : 24 * productConfig.Life;
-            var isAdded = __instance.TryAddItemToBag(bin, product, extra, currentHour, timeLeft, productConfig.UseTimes, 1f, null, 0, null, null, 0, 0, false, false, false, false, 0);
+            var isAdded = __instance.TryAddItemToBag(bin, product, extra, currentHour, timeLeft, productConfig.UseTimes, 1f, null, 0, null, null, 0, 0, false, false, false, false, 0, 0, false);
 
             if (_first.IsPending) _first.Note($"first compost output: game {gameCount} of item {product}, {extra} more {(isAdded ? "added" : "did not fit")}");
         }

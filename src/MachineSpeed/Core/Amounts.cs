@@ -93,6 +93,15 @@ public sealed class RemainderCarry<TKey> where TKey : notnull
 }
 
 /// <summary>
+/// Whether a shred paid out. The shredder removes a single item, but takes only one off a stack and leaves the rest,
+/// so a stack that got smaller was paid out too. A shred that did not fit leaves the item as it was.
+/// </summary>
+public static class ShredPayout
+{
+    public static bool IsPaidOut(int countBefore, int? countAfter) => countAfter is not { } left || left < countBefore;
+}
+
+/// <summary>
 /// Spreads a new total over the same parts in the same proportions. Each running total is rounded rather than each
 /// part, so the parts always add up to the new total and none of them goes negative.
 /// </summary>

@@ -149,7 +149,11 @@ internal static class PlantGrowthPatch
         PlantCaches.UseLog(log);
         _hook = new MachineHook(log, "plant growth",
             () => hooks.PatchOrThrow(typeof(PlantGrowthPatch), typeof(PlantComponent), "CalcActualGrowthTime", postfix: nameof(Scale)),
-            () => hooks.PatchOrThrow(typeof(PlantGrowthPatch), typeof(Reducer_Web_PlantPanel), "RecalcSelection", postfix: nameof(ScaleEstimate)));
+            () =>
+            {
+                hooks.PatchOrThrow(typeof(PlantGrowthPatch), typeof(Reducer_Web_PlantPanel), "RecalcSelection", postfix: nameof(ScaleEstimate));
+                hooks.PatchOrThrow(typeof(PlantGrowthPatch), typeof(Reducer_Web_PlantPanel), "RefreshFertPreviews", postfix: nameof(ScaleFertPreviews));
+            });
     }
 
     /// <summary>Called on the main thread at start and after each change of the setting.</summary>
@@ -164,18 +168,44 @@ internal static class PlantGrowthPatch
     /// <summary>Plants only follow a speed once the growth hook is in.</summary>
     public static bool IsIn => _hook?.IsIn == true;
 
-    // The panel only writes its estimate when the picked seed is in its list; otherwise the value is the one this
-    // wrote last time and must not be divided again.
+    // The panel only writes its two times when the picked seed is in its list; otherwise they are the ones this
+    // wrote last time and must not be divided again. The second one is the time with no fertilizer, shown next to
+    // each fertilizer's time.
     private static void ScaleEstimate(State_Web_PlantPanel state, int seedIdx)
     {
         try
         {
             var estimate = state?.ExpectedGrowthSeconds;
+            var noFertilizer = state?.BaseGrowthSeconds;
             var seeds = state?.Seeds;
 
-            if (estimate == null || seeds == null || seedIdx < 0 || seedIdx >= seeds.Count) return;
+            if (estimate == null || noFertilizer == null || seeds == null || seedIdx < 0 || seedIdx >= seeds.Count) return;
 
             estimate.Value = Scaling.Seconds(estimate.Value, _speed);
+            noFertilizer.Value = Scaling.Seconds(noFertilizer.Value, _speed);
+        }
+        catch (Exception ex)
+        {
+            _fail(ex);
+        }
+    }
+
+    // Each fertilizer row shows how long the picked seed would take with it. The game writes every row's time each
+    // time it runs, 0 when no seed is picked, so each one is divided once.
+    private static void ScaleFertPreviews(State_Web_PlantPanel state)
+    {
+        try
+        {
+            var ferts = state?.Ferts;
+
+            if (ferts == null) return;
+
+            for (var i = 0; i < ferts.Count; i++)
+            {
+                var time = ferts[i]?.GrowthSeconds;
+
+                if (time != null) time.Value = Scaling.Seconds(time.Value, _speed);
+            }
         }
         catch (Exception ex)
         {

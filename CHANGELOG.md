@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.7
+
+- Made for Survival Log 1.2.24311.
+- Shredding one item off a stack now gets the full `ShredderOutput`. Before, an amount like 1.5 always rounded down there.
+- The plant panel's growth time for each fertilizer, and the time with no fertilizer, now follow `PlantGrowth`.
+
 ## 0.9.6
 
 - Fixed: on Survival Log 1.1.22650, CompostOutput and FridgeStrength stopped working.

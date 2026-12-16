@@ -42,6 +42,7 @@ Works in English and Chinese.
 [*]If you set [font=Courier New]PlantGrowth[/font] back to 1 between games, plants planted at another speed keep that speed until harvest. Setting it back to 1 while you play moves them back to normal speed.[/*]
 [*]In a cold room, a fridge uses whichever is colder, the room or the fridge. [font=Courier New]FridgeStrength[/font] doesn't stack with the cold of the room.[/*]
 [*]With [font=Courier New]EquipmentWear[/font] changed, the wear line in the wave report still shows the normal amount of wear.[/*]
+[*]With [font=Courier New]EquipmentWear[/font] changed, a hit on a defense device also takes that much more or less off its electric shield.[/*]
 [*]With [font=Courier New]CompostOutput[/font] above 1, any compost that doesn't fit in the bin is lost.[/*]
 [*]The Ration Press panel shows the normal output, without [font=Courier New]RationPressOutput[/font]. The batch still gives you the bigger amount.[/*]
 [*]A rushed job also shows its done notice.[/*]
@@ -53,7 +54,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.1.22650. A game update can break the mod until it is updated.[/*]
+[*]Survival Log 1.2.24311. A game update can break the mod until it is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url] (BepInEx 6.0.0-be.788, IL2CPP). Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.[/*]
 [*]Optional: Day Length, for [font=Courier New]FollowDayLength[/font].[/*]
@@ -123,6 +124,7 @@ Machine Speed 不会往存档里写入自己的数据，也不会修改游戏文
 [*]如果在两次游戏之间把 [font=Courier New]PlantGrowth[/font] 改回 1，按其他速度种下的植物会保持原来的速度直到收获。在游戏中改回 1 时，它们会恢复正常速度。[/*]
 [*]在寒冷房间里，冰箱取房间和冰箱中更冷的一方。[font=Courier New]FridgeStrength[/font] 不会与房间的低温叠加。[/*]
 [*]改动 [font=Courier New]EquipmentWear[/font] 后，波次战报的「装置损耗」仍显示原本的损耗。[/*]
+[*]改动 [font=Courier New]EquipmentWear[/font] 后，装置被攻击时，电力护体扣掉的量也按同样倍数变化。[/*]
 [*][font=Courier New]CompostOutput[/font] 大于 1 时，箱内放不下的堆肥会丢失。[/*]
 [*]口粮压制机面板显示的是没有乘以 [font=Courier New]RationPressOutput[/font] 的产量，实际产出是加成后的数量。[/*]
 [*]加速完成的工作也会弹出完成通知。[/*]
@@ -133,7 +135,7 @@ Machine Speed 不会往存档里写入自己的数据，也不会修改游戏文
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.1.22650。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24311。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]（BepInEx 6.0.0-be.788，IL2CPP），请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 或更新版本。没有它本模组不会加载。它把完成通知和本模组的其他提示以弹窗显示，让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效，它的界面大小设置还能调整「机器总览」窗口的大小。[/*]
 [*]可选：「昼夜时长」（Day Length），用于 [font=Courier New]FollowDayLength[/font]。[/*]
