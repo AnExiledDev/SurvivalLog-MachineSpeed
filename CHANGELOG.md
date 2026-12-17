@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.9
+
+- Made for Survival Log 1.2.24330.
+- The mod's description in Mod Manager now lists the feed grinder.
+
 ## 0.9.8
 
 - Made for Survival Log 1.2.24330.
