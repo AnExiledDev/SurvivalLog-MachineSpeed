@@ -169,6 +169,20 @@ public static class Amounts
             ? gameRate
             : Math.Clamp(gameRate / strength.Value, ColdestRate, 1f);
 
+    /// <summary>The robot module type that adds to charging, as the game's module table numbers it.</summary>
+    public const int ChargingModule = 3;
+
+    /// <summary>
+    /// The rate the robot panel's module preview shows for once a module is in. The game works out a charging module's
+    /// rate from the robot's base rate, so it gets the same multiplier the robot's real rate gets. Other modules keep
+    /// the game's numbers.
+    /// </summary>
+    public static float ModulePreview(int moduleType, float gameAfter, Multiplier charging) =>
+        moduleType == ChargingModule ? Rate(gameAfter, charging) : gameAfter;
+
+    /// <summary>The fridge talent's name in the game's effect table, which the game reads when food spoils in a fridge.</summary>
+    public const string FridgeTalentKey = "Buff/AE_FridgeColdEnhance";
+
     /// <summary>The lowest spoil rate the fridge talent can bring a fridge to, a tenth of the normal rate.</summary>
     public const float TalentFloor = 0.1f;
 

@@ -203,6 +203,28 @@ public class AmountsTests
     }
 
     [Fact]
+    public void A_charging_module_preview_counts_robot_charging_so_it_shows_the_rate_the_robot_will_get()
+    {
+        // Base rate 1 at RobotCharging 2: the robot charges 2 trips an hour now. The game's preview for a +0.5 module
+        // is 1.5 from the base rate, which would read as a drop from 2. With the setting it is 3.
+        var charging = Times(2f);
+        var now = Amounts.Rate(1f, charging);
+        var preview = Amounts.ModulePreview(Amounts.ChargingModule, 1.5f, charging);
+
+        Assert.Equal(3f, preview);
+        Assert.True(preview > now);
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(4)]
+    [InlineData(7)]
+    public void Other_module_previews_keep_the_game_numbers(int moduleType)
+    {
+        Assert.Equal(1.5f, Amounts.ModulePreview(moduleType, 1.5f, Times(2f)));
+    }
+
+    [Fact]
     public void Without_the_talent_a_fridge_rate_is_the_strength_alone()
     {
         Assert.Equal(Amounts.ColdRate(0.2f, Times(4f)), Amounts.FridgeRate(0.2f, 0f, Times(4f)));

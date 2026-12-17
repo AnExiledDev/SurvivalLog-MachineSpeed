@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.8
+
+- Made for Survival Log 1.2.24330.
+- Fixed: with the fridge talent, `FridgeStrength` could not make food spoil slower than a tenth of the normal rate, even though the fridge panel showed a lower rate.
+- The robot panel's module preview now counts `RobotCharging`, so a charging module no longer looks like it lowers the charge rate.
+
 ## 0.9.7
 
 - Made for Survival Log 1.2.24311.

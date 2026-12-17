@@ -63,7 +63,7 @@ internal static class BarrelCapacityPatch
 /// <summary>
 /// A robot's charging rate is worked out from its base rate and modules in two places, when it is set up and when its
 /// modules change, and every charge reads the result. The result is multiplied there, and each robot seen is kept so a
-/// change of the setting moves its rate over at once.
+/// change of the setting moves its rate over at once. The robot panel's module preview gets the same multiplier.
 /// </summary>
 internal static class RobotChargingPatch
 {
@@ -78,11 +78,13 @@ internal static class RobotChargingPatch
     {
         _fail = ex => hooks.Fail("changing robot charging, it keeps the game's rate", ex);
         _first = new FirstUse(log.WriteFileOnly);
-        _hook = new AmountHook(log, "robot charging", () =>
-        {
-            hooks.PatchOrThrow(typeof(RobotChargingPatch), typeof(RobotComponent), "ResetNumericModuleState", postfix: nameof(ScaleCharging));
-            hooks.PatchOrThrow(typeof(RobotChargingPatch), typeof(RobotComponent), "RecalcNumericModules", postfix: nameof(ScaleCharging));
-        });
+        _hook = new AmountHook(log, "robot charging",
+            () =>
+            {
+                hooks.PatchOrThrow(typeof(RobotChargingPatch), typeof(RobotComponent), "ResetNumericModuleState", postfix: nameof(ScaleCharging));
+                hooks.PatchOrThrow(typeof(RobotChargingPatch), typeof(RobotComponent), "RecalcNumericModules", postfix: nameof(ScaleCharging));
+            },
+            () => hooks.PatchOrThrow(typeof(RobotChargingPatch), typeof(RobotComponent), "TryPreviewModuleStat", postfix: nameof(ScalePreview)));
         // In from the start, so every loaded robot is known and moved over when the setting changes, including a
         // world's own setting that arrives after its robots have loaded. At 1 the hook hands back the game's rate.
         _hook.InstallNow();
@@ -110,6 +112,24 @@ internal static class RobotChargingPatch
             __instance._chargeTripsPerHourCfg = rate;
             Robots[__instance.Pointer] = (__instance, _charging.Value);
             if (_first.IsPending) _first.Note($"first robot charging rate: game {gameRate:0.###}, now {rate:0.###}");
+        }
+        catch (Exception ex)
+        {
+            _fail(ex);
+        }
+    }
+
+    /// <summary>
+    /// The robot panel's preview of a charging module shows the robot's rate now against its rate with the module. The
+    /// game works out the second from the base rate, so it gets the multiplier too, or the module would look like a drop.
+    /// </summary>
+    private static void ScalePreview(Config_RobotModule cfg, bool __result, ref float after)
+    {
+        try
+        {
+            if (!__result || cfg == null) return;
+
+            after = Amounts.ModulePreview(cfg._ModuleType_k__BackingField, after, _charging);
         }
         catch (Exception ex)
         {
@@ -171,7 +191,6 @@ internal static class RobotChargingPatch
 internal static class FridgeStrengthPatch
 {
     private const int FridgeElectricalType = 1;
-    private const string FridgeTalentKey = "Buff_AE_FridgeColdEnhance";
 
     private static Multiplier _strength = Multiplier.GameAmount;
     private static AmountHook? _hook;
@@ -281,7 +300,7 @@ internal static class FridgeStrengthPatch
     {
         if (frame != _talentFrame)
         {
-            _talent = ItemManager.GetTalentEffectRatio(FridgeTalentKey);
+            _talent = ItemManager.GetTalentEffectRatio(Amounts.FridgeTalentKey);
             _talentFrame = frame;
         }
 
@@ -291,7 +310,7 @@ internal static class FridgeStrengthPatch
     /// <summary>The game's talent read inside a changed fridge's spoil rate call answers 0: the talent is in the rate already.</summary>
     private static bool HideTalent(string effectConfigName, ref float __result)
     {
-        if (!_hideTalent || effectConfigName != FridgeTalentKey) return true;
+        if (!_hideTalent || effectConfigName != Amounts.FridgeTalentKey) return true;
 
         _hideTalent = false;
         __result = 0f;
