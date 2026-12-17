@@ -93,6 +93,9 @@ internal sealed class Rusher
             case MachineKind.RationPress when AgentTools.GetAgentComponent<CompressorComponent>(furniture) is { } press:
                 press.StartTotalSeconds = now - press.TotalSeconds;
                 return true;
+            case MachineKind.FeedGrinder when AgentTools.GetAgentComponent<FeedMillComponent>(furniture) is { } grinder:
+                grinder.StartTotalSeconds = now - grinder.TotalSeconds;
+                return true;
             case MachineKind.Brewing when AgentTools.GetAgentComponent<BrewComponent>(furniture) is { } brew:
                 brew.StartHour = nowHour - brew.TotalHours;
                 furniture.TryFinishBrew();

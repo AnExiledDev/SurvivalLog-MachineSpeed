@@ -132,6 +132,64 @@ internal static class RationPressPatch
 }
 
 /// <summary>
+/// The feed grinder hands a batch its length in game seconds when it starts. With nothing grinding, the panel shows
+/// the game's length for what is in the bin, so that is brought in step; a running batch's own seconds are already
+/// sped up.
+/// </summary>
+internal static class FeedGrinderPatch
+{
+    private static Speed _speed = Speed.GamePace;
+    private static MachineHook? _hook;
+    private static Action<Exception> _fail = _ => { };
+    private static FirstUse _first = FirstUse.Silent;
+
+    public static void Apply(PatchKit hooks, ModLog log)
+    {
+        _fail = ex => hooks.Fail("speeding up the feed grinder, it keeps the game's duration", ex);
+        _first = new FirstUse(log.WriteFileOnly);
+        _hook = new MachineHook(log, "feed grinder",
+            () => hooks.PatchOrThrow(typeof(FeedGrinderPatch), typeof(FeedMillComponent), nameof(FeedMillComponent.Begin), prefix: nameof(ScaleJob)),
+            () => hooks.PatchOrThrow(typeof(FeedGrinderPatch), typeof(Furniture), nameof(Furniture.BuildFeedMillPanelData), postfix: nameof(ScalePanel)));
+    }
+
+    /// <summary>Called on the main thread at start and after each change of the setting.</summary>
+    public static void Use(Speed speed)
+    {
+        _speed = speed;
+        _hook?.Use(speed);
+    }
+
+    private static void ScaleJob(ref int totalSeconds)
+    {
+        try
+        {
+            var gameSeconds = totalSeconds;
+
+            var seconds = Scaling.Seconds(gameSeconds, _speed);
+
+            totalSeconds = seconds;
+            if (_first.IsPending) _first.Note($"first feed batch: game {gameSeconds}s, now {seconds}s");
+        }
+        catch (Exception ex)
+        {
+            _fail(ex);
+        }
+    }
+
+    private static void ScalePanel(FeedMillPanelData __result)
+    {
+        try
+        {
+            if (__result != null) __result.TotalSeconds = FeedGrinderTimes.PanelSeconds(__result.State, __result.TotalSeconds, _speed);
+        }
+        catch (Exception ex)
+        {
+            _fail(ex);
+        }
+    }
+}
+
+/// <summary>
 /// A plant's growth time is worked out from its config and fertilizer in one place, which every growth tick reads.
 /// The planting panel works out its own estimate, so that is brought in step too.
 /// </summary>

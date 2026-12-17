@@ -108,6 +108,12 @@ public class MachinePartsTests
     }
 
     [Fact]
+    public void A_feed_grinder_is_listed_as_a_feed_grinder()
+    {
+        Assert.Equal(MachineKind.FeedGrinder, MachinePartsOrder.KindOf(MachineParts.FeedGrinder));
+    }
+
+    [Fact]
     public void Furniture_with_no_machine_part_is_not_listed()
     {
         Assert.Null(MachinePartsOrder.KindOf(MachineParts.None));

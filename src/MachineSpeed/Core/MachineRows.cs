@@ -9,6 +9,7 @@ public enum MachineKind
 {
     Shredder,
     RationPress,
+    FeedGrinder,
     DyeVat,
     Brewing,
     Cooking,
@@ -91,6 +92,7 @@ public static class MachineKinds
     {
         (MachineKind.Shredder, "shredder"),
         (MachineKind.RationPress, "press"),
+        (MachineKind.FeedGrinder, "feed"),
         (MachineKind.DyeVat, "dye"),
         (MachineKind.Brewing, "brew"),
         (MachineKind.Cooking, "cook"),

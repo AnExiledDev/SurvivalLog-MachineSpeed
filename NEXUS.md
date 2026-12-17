@@ -1,5 +1,5 @@
 Name: Machine Speed
-Summary: Choose how fast each machine at your base works and how much it makes: the shredder, Ration Press, dye vat, compost bins, plants, drones, brewing and cooking. A Machines window lists every job with its time left, and you also get done notices, a finish clock, speed presets and a Rush button that finishes a job right away for survival points.
+Summary: Choose how fast each machine at your base works and how much it makes: the shredder, Ration Press, feed grinder, dye vat, compost bins, plants, drones, brewing and cooking. A Machines window lists every job with its time left. You also get done notices, a finish clock, presets and a Rush button that finishes a job right away for survival points.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/2-changes-stay.png[/img][/center]
@@ -9,6 +9,7 @@ Machine Speed lets you choose how fast each machine at your base works. 2 means 
 [size=5]Main features[/size]
 [list]
 [*][b]Shredder[/b] and [b]Ration Press[/b]: jobs go faster or slower, down to 1 game second. Their panels and the shredder's item tooltips show how long a job will really take. The shredder's clock shows game hours and minutes, like the timer over the machine.[/*]
+[*][b]Feed grinder[/b]: a batch of animal feed takes less time, down to 1 game second. The grinder's panel shows how long a batch will really take.[/*]
 [*][b]Dye vat[/b]: each bucket takes less time, and a fast vat finishes a bucket in seconds. The vat's panel shows the real time for each bucket, for the whole batch and for what's left of a running job, to the minute. The timer over the vat shows the real time for the bucket being dyed.[/*]
 [*][b]Compost bins[/b]: food in a compost bin turns into compost sooner. Only the bin is sped up, so food anywhere else rots at its normal speed.[/*]
 [*][b]Plant growth[/b]: plants grow faster or slower. The timer over each plant and the estimate in the planting panel show the sped-up time. When you change the speed, plants that are already growing switch to it within a few seconds.[/*]
@@ -28,7 +29,7 @@ Machine Speed lets you choose how fast each machine at your base works. 2 means 
 [*][b]Finish clock[/b]: [font=Courier New]FinishClock[/font] shows the game time a job finishes instead of the time left.[/*]
 [*][b]Takes your old settings[/b]: brewing and cooking used to be in Action Speed. The first time Machine Speed starts, it reads your [font=Courier New]Brewing[/font] and [font=Courier New]Cooking[/font] values from Action Speed's config and uses them.[/*]
 [/list]
-When you change a speed, a shred, ration batch, drone trip or dish that is already running keeps the length it started with. Brews, dye jobs, compost bins and plants switch to the new speed right away, even the ones already running.
+When you change a speed, a shred, ration batch, feed batch, drone trip or dish that is already running keeps the length it started with. Brews, dye jobs, compost bins and plants switch to the new speed right away, even the ones already running.
 
 Machine Speed doesn't write any data of its own into your save and doesn't edit game files. A job does hold its sped-up length though, so that length can end up in your save. You can remove the mod at any time, and jobs started after that take their normal time again.
 
@@ -91,6 +92,7 @@ Machine Speed 让你设置基地里每台机器的工作速度。2 表示一项�
 [size=5]主要功能[/size]
 [list]
 [*][b]粉碎机[/b]和[b]口粮压制机[/b]：工作可以更快或更慢，最短 1 游戏秒。它们的面板以及粉碎机的物品提示会显示工作实际要花的时间。粉碎机的时钟以游戏小时和分钟显示，和机器上方的计时器一致。[/*]
+[*][b]饲料研磨机[/b]：一批动物饲料花的时间更少，最短 1 游戏秒。研磨机的面板会显示一批饲料实际要花的时间。[/*]
 [*][b]染料桶[/b]：每一桶花的时间更少，速度够快的染料桶几秒就能染完一桶。染料桶的面板会显示每桶、整批以及正在进行的工作剩余的实际时间，精确到分钟。染料桶上方的计时器显示正在染的这一桶的实际时间。[/*]
 [*][b]堆肥箱[/b]：堆肥箱里的食物更快变成堆肥。只有堆肥箱会加速，其他地方的食物仍按正常速度腐烂。[/*]
 [*][b]植物生长[/b]：植物长得更快或更慢。每株植物上方的计时器和种植面板的预估都显示加速后的时间。改变速度后，已经在生长的植物几秒内就会按新速度生长。[/*]
@@ -110,7 +112,7 @@ Machine Speed 让你设置基地里每台机器的工作速度。2 表示一项�
 [*][b]完成时间[/b]：[font=Courier New]FinishClock[/font] 显示工作完成时的游戏时间，而不是剩余时间。[/*]
 [*][b]沿用你原来的设置[/b]：酿酒和烹饪以前在 Action Speed 里。Machine Speed 第一次启动时，会读取你在 Action Speed 配置中的 [font=Courier New]Brewing[/font] 和 [font=Courier New]Cooking[/font] 数值并沿用。[/*]
 [/list]
-改变速度时，已经在进行的粉碎、口粮压制、无人机出行或烹饪会保持开始时的时长。酿酒、染色、堆肥箱和植物会立即按新速度运行，包括已经在进行的。
+改变速度时，已经在进行的粉碎、口粮压制、饲料研磨、无人机出行或烹饪会保持开始时的时长。酿酒、染色、堆肥箱和植物会立即按新速度运行，包括已经在进行的。
 
 Machine Speed 不会往存档里写入自己的数据，也不会修改游戏文件。不过加速后的工作时长保存在工作本身上，所以可能会进入你的存档。你可以随时移除模组，移除后开始的工作会恢复正常时间。
 

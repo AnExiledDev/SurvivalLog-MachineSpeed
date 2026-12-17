@@ -8,8 +8,8 @@ using MachineSpeed.Core;
 namespace MachineSpeed.Adapters;
 
 /// <summary>
-/// A brew is picked up when it starts, and at the game's hourly finish check, which also picks up brews from a loaded
-/// save. Its panel times are the game's hours, so they are divided by the speed to match.
+/// A brew is picked up when the player starts it, and at the game's hourly finish check, which also picks up brews
+/// from a loaded save. Its panel times are the game's hours, so they are divided by the speed to match.
 /// </summary>
 internal static class BrewingPatch
 {
@@ -27,7 +27,7 @@ internal static class BrewingPatch
         _hook = new MachineHook(log, "brewing",
             () =>
             {
-                hooks.PatchOrThrow(typeof(BrewingPatch), typeof(Furniture), nameof(Furniture.OnBrewStart), postfix: nameof(Started));
+                hooks.PatchOrThrow(typeof(BrewingPatch), typeof(Furniture), nameof(Furniture.OnBrewStartRequest), postfix: nameof(Checked));
                 hooks.PatchOrThrow(typeof(BrewingPatch), typeof(Furniture), nameof(Furniture.TryFinishBrew), postfix: nameof(Checked));
             },
             () =>
@@ -44,14 +44,11 @@ internal static class BrewingPatch
         _hook?.Use(speed);
     }
 
-    private static void Started(Furniture __instance, bool __result)
-    {
-        if (__result) Checked(__instance);
-    }
-
     /// <summary>
     /// The game's hourly check runs this for every piece of furniture there is, so anything that is not a barrel, or a
     /// barrel whose brew is already being moved along, is passed over before the game is asked anything about it.
+    /// The start button runs it too, once the game has started the brew or turned it down. The game starts a brew
+    /// right there and never calls OnBrewStart.
     /// </summary>
     private static void Checked(Furniture __instance)
     {

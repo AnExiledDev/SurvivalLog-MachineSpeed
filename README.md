@@ -1,6 +1,6 @@
 # Machine Speed
 
-Sets how fast the machines at your base work: the shredder, the Ration Press, the dye vat, compost bins, plant growth, drone trips, brewing and cooking.
+Sets how fast the machines at your base work: the shredder, the Ration Press, the feed grinder, the dye vat, compost bins, plant growth, drone trips, brewing and cooking.
 
 Generator fuel burn and generator efficiency moved to the Power Manager mod. It takes over your values the first time it starts.
 
@@ -9,6 +9,7 @@ Each machine has its own speed. 2 means a job takes half the game time, 0.5 mean
 ## Features
 
 - **Shredder** and **Ration Press**: jobs go faster or slower, down to 1 game second. Their panels and the shredder's item tooltips show how long a job will really take. The shredder's clock shows game hours and minutes, like the timer over the machine.
+- **Feed grinder**: a batch of animal feed takes less time, down to 1 game second. The grinder's panel shows how long a batch will really take.
 - **Dye vat**: each bucket takes less time, and a fast vat finishes a bucket in seconds. The vat's panel shows the real time for each bucket, for the whole batch and for what's left of a running job, to the minute. The timer over the vat shows the real time for the bucket being dyed.
 - **Compost bins**: food in a compost bin turns into compost sooner. Only the bin is sped up, so food anywhere else rots at its normal speed.
 - **Plant growth**: plants grow faster or slower. The timer over each plant and the estimate in the planting panel show the sped-up time. When you change the speed, plants that are already growing switch to it within a few seconds.
@@ -33,7 +34,7 @@ Speeds you change on the Mod Manager's Mods screen apply right away. A change ma
 
 Each world can keep its own machine settings. That covers every setting in Machines and Amounts except `ShredderAutoStart`, plus `RushPointsPerHour`. Pick them for a new world in Customizable Difficulty, or change them for the world you're playing on the Mods screen. `ShredderAutoStart`, the notices, the finish clock and the UI size are the same in every world.
 
-When you change a speed, a shred, ration batch, drone trip or dish that is already running keeps the length it started with. Brews, dye jobs, compost bins and plants switch to the new speed right away, even the ones already running.
+When you change a speed, a shred, ration batch, feed batch, drone trip or dish that is already running keeps the length it started with. Brews, dye jobs, compost bins and plants switch to the new speed right away, even the ones already running.
 
 Machine Speed doesn't write any data of its own into your save and doesn't edit game files. A job does hold its sped-up length though, so that length can end up in your save. You can remove the mod at any time, and jobs started after that take their normal time again.
 

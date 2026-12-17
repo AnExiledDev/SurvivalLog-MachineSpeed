@@ -189,6 +189,7 @@ public class OverviewCommandTests
         Assert.IsType<OverviewCommand.Toggle>(OverviewCommand.Parse("slmod|machinespeed|toggle"));
         Assert.IsType<OverviewCommand.NoScript>(OverviewCommand.Parse("slmod|machinespeed|noscript"));
         Assert.Equal(new OverviewCommand.Rush(MachineKind.RationPress, 42), OverviewCommand.Parse("slmod|machinespeed|rush|press|42"));
+        Assert.Equal(new OverviewCommand.Rush(MachineKind.FeedGrinder, 42), OverviewCommand.Parse("slmod|machinespeed|rush|feed|42"));
         Assert.Equal(new OverviewCommand.Note("a|b"), OverviewCommand.Parse("slmod|machinespeed|diag|a|b"));
         Assert.Equal(new OverviewCommand.Collect(MachineKind.Cooking, 42), OverviewCommand.Parse("slmod|machinespeed|collect|cook|42"));
     }
@@ -258,6 +259,19 @@ public class MachineIconsTests
     {
         Assert.Equal(MachineIcons.KindIcon(MachineKind.Shredder), MachineIcons.Of(MachineKind.Shredder, ""));
         Assert.Equal(MachineIcons.KindIcon(MachineKind.Shredder), MachineIcons.Of(MachineKind.Shredder, null));
+    }
+
+    [Fact]
+    public void Every_machine_the_window_lists_has_a_name_an_icon_and_a_key_the_page_sends_back()
+    {
+        foreach (var kind in Enum.GetValues<MachineKind>())
+        {
+            Assert.False(string.IsNullOrWhiteSpace(OverviewTexts.KindName(kind, isChinese: false)));
+            Assert.False(string.IsNullOrWhiteSpace(OverviewTexts.KindName(kind, isChinese: true)));
+            Assert.StartsWith("Res/Furniture/", MachineIcons.KindIcon(kind));
+            Assert.True(MachineKinds.TryParse(MachineKinds.Key(kind), out var parsed));
+            Assert.Equal(kind, parsed);
+        }
     }
 
     [Fact]

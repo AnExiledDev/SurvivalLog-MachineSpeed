@@ -18,6 +18,7 @@ public static class MachineIcons
     {
         MachineKind.Shredder => "UI_Item_Icon_fensuiji.png",
         MachineKind.RationPress => "UI_Item_Icon_yazhiji.png",
+        MachineKind.FeedGrinder => "UI_Item_Icon_Elect_M_910400301.png",
         MachineKind.DyeVat => "UI_Item_Icon_ranliaotong.png",
         MachineKind.Brewing => "UI_Item_Icon_niangjiutong.png",
         MachineKind.Cooking => "UI_Item_Icon_laoshiranqizao.png",

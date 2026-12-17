@@ -22,6 +22,7 @@ public enum MachineParts
     /// <summary>Any fuel burner, heaters included; a heater is told apart only when its row is read.</summary>
     Generator = 128,
     Plant = 256,
+    FeedGrinder = 512,
 }
 
 public static class MachinePartsOrder
@@ -36,6 +37,7 @@ public static class MachinePartsOrder
         if ((parts & MachineParts.CompostBin) != 0) return MachineKind.Compost;
         if ((parts & MachineParts.Shredder) != 0) return MachineKind.Shredder;
         if ((parts & MachineParts.RationPress) != 0) return MachineKind.RationPress;
+        if ((parts & MachineParts.FeedGrinder) != 0) return MachineKind.FeedGrinder;
         if ((parts & MachineParts.DyeVat) != 0) return MachineKind.DyeVat;
         if ((parts & MachineParts.Brewing) != 0) return MachineKind.Brewing;
         if ((parts & MachineParts.Cooking) != 0) return MachineKind.Cooking;

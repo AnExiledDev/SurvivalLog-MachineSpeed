@@ -44,6 +44,7 @@ internal static class FurnitureParts
         if (CompostConfig.IsCompostBin(configId)) parts |= MachineParts.CompostBin;
         if (AgentTools.GetAgentComponent<ShredderComponent>(furniture) != null) parts |= MachineParts.Shredder;
         if (AgentTools.GetAgentComponent<CompressorComponent>(furniture) != null) parts |= MachineParts.RationPress;
+        if (AgentTools.GetAgentComponent<FeedMillComponent>(furniture) != null) parts |= MachineParts.FeedGrinder;
         if (AgentTools.GetAgentComponent<DyeComponent>(furniture) != null) parts |= MachineParts.DyeVat;
         if (AgentTools.GetAgentComponent<BrewComponent>(furniture) != null) parts |= MachineParts.Brewing;
         if (AgentTools.GetAgentComponent<CookingComponent>(furniture) != null) parts |= MachineParts.Cooking;

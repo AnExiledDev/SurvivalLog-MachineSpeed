@@ -14,6 +14,7 @@ Generator fuel burn and generator efficiency moved to the Power Manager mod. It 
 | --- | --- | --- |
 | `Shredder` | `1` | Speed of the shredder. |
 | `RationPress` | `1` | Speed of the Ration Press. |
+| `FeedGrinder` | `1` | Speed of the feed grinder. |
 | `DyeVat` | `1` | Speed of the dye vat. |
 | `Compost` | `1` | How fast compost bins turn food into compost. |
 | `PlantGrowth` | `1` | Speed of plant growth. |

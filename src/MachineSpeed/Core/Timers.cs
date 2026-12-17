@@ -109,6 +109,21 @@ public static class ShredderTimes
         gameMinutes > 0 && totalSeconds == gameMinutes * 60 ? Scaling.Seconds(totalSeconds, speed) : totalSeconds;
 }
 
+/// <summary>The feed grinder panel's time.</summary>
+public static class FeedGrinderTimes
+{
+    // The grinder's states: 0 idle, 1 running, 2 paused (power off).
+    public const int Running = 1;
+    public const int Paused = 2;
+
+    /// <summary>
+    /// With nothing grinding, the panel's time is the game's length for what is in the bin, so it is sped up the same
+    /// way the batch will be. A running or paused batch's time is already sped up and is left alone.
+    /// </summary>
+    public static int PanelSeconds(int state, int totalSeconds, Speed speed) =>
+        state is Running or Paused ? totalSeconds : Scaling.Seconds(totalSeconds, speed);
+}
+
 /// <summary>A brewing barrel's times in game seconds at its speed; null where the panel has nothing to show.</summary>
 public readonly record struct BrewTimes(double? Preview, double? Remain);
 

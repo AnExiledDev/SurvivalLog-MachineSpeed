@@ -74,6 +74,7 @@ public static class OverviewTexts
     {
         MachineKind.Shredder => new Phrase("Shredder", "粉碎机"),
         MachineKind.RationPress => new Phrase("Ration Press", "口粮压制机"),
+        MachineKind.FeedGrinder => new Phrase("Feed grinder", "饲料研磨机"),
         MachineKind.DyeVat => new Phrase("Dye vat", "染料桶"),
         MachineKind.Brewing => new Phrase("Brewing barrel", "酿酒桶"),
         MachineKind.Cooking => new Phrase("Stove", "燃气灶/火锅"),
@@ -169,6 +170,7 @@ public static class OverviewTexts
         MachineKind.Brewing => new Phrase("Brew ready", "酒已酿好"),
         MachineKind.Shredder => new Phrase("Shredder finished", "粉碎机已完成"),
         MachineKind.RationPress => new Phrase("Ration Press finished", "口粮压制机已完成"),
+        MachineKind.FeedGrinder => new Phrase("Feed ready", "饲料已做好"),
         MachineKind.DyeVat => new Phrase("Dye ready", "染料已做好"),
         MachineKind.Cooking => new Phrase("Dish ready", "菜已做好"),
         MachineKind.Drone => new Phrase("Drone back", "无人机已返回"),

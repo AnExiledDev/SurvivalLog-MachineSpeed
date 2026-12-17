@@ -40,6 +40,17 @@ public class GameBuildTests
         Assert.Equal(Amounts.ChargingModule, value);
     }
 
+    [Fact]
+    public void Every_machines_usual_icon_is_a_picture_the_game_has()
+    {
+        foreach (var kind in Enum.GetValues<MachineKind>())
+        {
+            var icon = MachineIcons.KindIcon(kind).Split('/');
+
+            Assert.True(File.Exists(GameRef(["WebUI", .. icon])), $"{kind}: no {MachineIcons.KindIcon(kind)} in game-ref/WebUI");
+        }
+    }
+
     private static string? ConfigName(string line)
     {
         using var row = JsonDocument.Parse(line);

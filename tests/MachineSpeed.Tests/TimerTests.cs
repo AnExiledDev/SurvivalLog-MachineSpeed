@@ -142,6 +142,22 @@ public class ShredderTimesTests
     }
 }
 
+public class FeedGrinderTimesTests
+{
+    [Fact]
+    public void An_idle_grinder_shows_the_next_batchs_sped_up_time()
+    {
+        Assert.Equal(900, FeedGrinderTimes.PanelSeconds(0, 3600, Speed.From(4f)));
+    }
+
+    [Fact]
+    public void A_running_or_paused_grinders_clock_is_already_sped_up_and_left_alone()
+    {
+        Assert.Equal(900, FeedGrinderTimes.PanelSeconds(FeedGrinderTimes.Running, 900, Speed.From(4f)));
+        Assert.Equal(900, FeedGrinderTimes.PanelSeconds(FeedGrinderTimes.Paused, 900, Speed.From(4f)));
+    }
+}
+
 public class PageStateTests
 {
     [Fact]

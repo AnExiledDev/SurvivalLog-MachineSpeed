@@ -297,6 +297,8 @@ internal sealed class MachineReader
                 return AgentTools.GetAgentComponent<CompressorComponent>(furniture) is { } press
                     ? TimedRow(MachineKind.RationPress, pass, furniture, press.State, press.GetRemainSeconds(pass.Now), press.TotalSeconds, null)
                     : null;
+            case MachineKind.FeedGrinder:
+                return AgentTools.GetAgentComponent<FeedMillComponent>(furniture) is { } grinder ? FeedGrinderRow(pass, furniture, grinder) : null;
             case MachineKind.DyeVat:
                 return AgentTools.GetAgentComponent<DyeComponent>(furniture) is { } dye ? DyeRow(pass, furniture, dye) : null;
             case MachineKind.Brewing:
@@ -335,8 +337,8 @@ internal sealed class MachineReader
     }
 
     /// <summary>
-    /// The shredder and the Ration Press share their states: 1 running, 2 paused (power off), 3 done. A running batch's
-    /// TotalSeconds is already at the machine's speed.
+    /// The shredder and the Ration Press share their states: 1 running, 2 paused (power off), 3 done. The feed grinder
+    /// uses the first two. A running batch's TotalSeconds is already at the machine's speed.
     /// </summary>
     private MachineRow TimedRow(MachineKind kind, Pass pass, Furniture furniture, int state, int remain, int total, string? product)
     {
@@ -349,6 +351,26 @@ internal sealed class MachineReader
         };
 
         return Row(kind, pass, furniture, product, shown, isTimed ? remain : null, canRush: shown == MachineState.Running, isTimed ? total : null);
+    }
+
+    /// <summary>
+    /// The feed grinder runs and pauses like the shredder but has no done state. Its feed waits in its bin, and the
+    /// game won't start another batch until that feed is taken out, so a grinder with feed in it is finished.
+    /// </summary>
+    private MachineRow FeedGrinderRow(Pass pass, Furniture furniture, FeedMillComponent grinder)
+    {
+        var state = grinder.State;
+
+        if (state is FeedGrinderTimes.Running or FeedGrinderTimes.Paused)
+        {
+            return TimedRow(MachineKind.FeedGrinder, pass, furniture, state, grinder.GetRemainSeconds(pass.Now), grinder.TotalSeconds, ItemName(pass, grinder.FrozenFeedId));
+        }
+
+        var feed = furniture.FindFeedMillProduct();
+
+        return feed == null
+            ? Row(MachineKind.FeedGrinder, pass, furniture, null, MachineState.Idle, null, canRush: false)
+            : Row(MachineKind.FeedGrinder, pass, furniture, ItemName(pass, feed.ItemConfigId), MachineState.Finished, null, canRush: false);
     }
 
     private MachineRow BrewRow(Pass pass, Furniture furniture, BrewComponent brew)

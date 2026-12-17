@@ -45,6 +45,7 @@ public sealed class Plugin : BasePlugin
         var isFirstStart = !ReadsAs(Config.ConfigFilePath, text => ConfigText.HasSection(text, Section), log.Write);
         var shredder = Bind("Shredder", "the shredder.", "粉碎机的速度。");
         var rationPress = Bind("RationPress", "the Ration Press.", "口粮压制机的速度。");
+        var feedGrinder = Bind("FeedGrinder", "the feed grinder.", "饲料研磨机的速度。");
         var dyeVat = Bind("DyeVat", "the dye vat.", "染料桶的速度。");
         var plantGrowth = Bind("PlantGrowth", "plant growth.", "植物生长的速度。");
         var droneTrips = Bind("DroneTrips", "drone trips: a faster trip brings the drone back sooner.", "无人机出行的速度：越快，无人机越早返回。");
@@ -73,6 +74,7 @@ public sealed class Plugin : BasePlugin
         log.Write($"===== Machine Speed {Version} started");
         ShredderPatch.Apply(hooks, log);
         RationPressPatch.Apply(hooks, log);
+        FeedGrinderPatch.Apply(hooks, log);
         PlantGrowthPatch.Apply(hooks, log);
         DroneTripPatch.Apply(hooks, log);
         CookingPatch.Apply(hooks, log);
@@ -90,6 +92,7 @@ public sealed class Plugin : BasePlugin
         DayLengthWorld.Apply(hooks, log, speeds.Reapply);
         speeds.Watch(shredder, ShredderPatch.Use);
         speeds.Watch(rationPress, RationPressPatch.Use);
+        speeds.Watch(feedGrinder, FeedGrinderPatch.Use);
         speeds.Watch(plantGrowth, PlantGrowthPatch.Use);
         speeds.Watch(droneTrips, DroneTripPatch.Use);
         speeds.Watch(brewing, BrewingPatch.Use);

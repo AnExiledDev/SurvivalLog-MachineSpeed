@@ -5,6 +5,8 @@
 - Made for Survival Log 1.2.24330.
 - Fixed: with the fridge talent, `FridgeStrength` could not make food spoil slower than a tenth of the normal rate, even though the fridge panel showed a lower rate.
 - The robot panel's module preview now counts `RobotCharging`, so a charging module no longer looks like it lowers the charge rate.
+- New `FeedGrinder` setting: the speed of the feed grinder. Its panel shows how long a batch will really take, and the Machines window lists it.
+- Fixed: a brew now speeds up as soon as you start it. Before, it ran at normal speed until the next full game hour.
 
 ## 0.9.7
 
