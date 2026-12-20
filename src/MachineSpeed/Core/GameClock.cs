@@ -18,7 +18,7 @@ public static class GameClock
         var days = minutes / 1440;
         var clock = string.Format(CultureInfo.InvariantCulture, "{0}:{1:D2}", minutes % 1440 / 60, minutes % 60);
 
-        return days > 0 ? $"{days}{DayUnit(isChinese)} {clock}" : clock;
+        return days > 0 ? OverviewTexts.DaysAndClock.Say(isChinese, days, clock) : clock;
     }
 
     /// <summary>
@@ -33,10 +33,8 @@ public static class GameClock
         var laterDays = finish / SecondsPerDay - now / SecondsPerDay;
         var clock = string.Format(CultureInfo.InvariantCulture, "{0:D2}:{1:D2}", minuteOfDay / 60, minuteOfDay % 60);
 
-        return laterDays > 0 ? $"+{laterDays}{DayUnit(isChinese)} {clock}" : clock;
+        return laterDays > 0 ? OverviewTexts.LaterDayClock.Say(isChinese, laterDays, clock) : clock;
     }
-
-    private static string DayUnit(bool isChinese) => isChinese ? "天" : "d";
 
     // Ten years of game time is far past any job; it keeps a broken value from overflowing the clock.
     private static double Clean(double seconds) => double.IsFinite(seconds) ? Math.Clamp(seconds, 0, 3650 * SecondsPerDay) : 0;

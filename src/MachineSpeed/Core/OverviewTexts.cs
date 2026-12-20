@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ExiledToolkit.Kit;
 
 namespace MachineSpeed.Core;
@@ -70,20 +71,41 @@ public static class OverviewTexts
     public static readonly Phrase ToastSource = new("Machine Speed", "机器加速");
 
     /// <summary>What to call a machine whose own name could not be read.</summary>
-    public static string KindName(MachineKind kind, bool isChinese) => (kind switch
+    public static readonly IReadOnlyDictionary<MachineKind, Phrase> KindNames = new Dictionary<MachineKind, Phrase>
     {
-        MachineKind.Shredder => new Phrase("Shredder", "粉碎机"),
-        MachineKind.RationPress => new Phrase("Ration Press", "口粮压制机"),
-        MachineKind.FeedGrinder => new Phrase("Feed grinder", "饲料研磨机"),
-        MachineKind.DyeVat => new Phrase("Dye vat", "染料桶"),
-        MachineKind.Brewing => new Phrase("Brewing barrel", "酿酒桶"),
-        MachineKind.Cooking => new Phrase("Stove", "燃气灶/火锅"),
-        MachineKind.Drone => new Phrase("Drone", "无人机"),
-        MachineKind.Generator => new Phrase("Fuel generator", "燃油发电机"),
-        MachineKind.Compost => new Phrase("Compost bin", "堆肥箱"),
-        MachineKind.Plants => new Phrase("Plants", "植物"),
-        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
-    }).Pick(isChinese);
+        [MachineKind.Shredder] = new("Shredder", "粉碎机"),
+        [MachineKind.RationPress] = new("Ration Press", "口粮压制机"),
+        [MachineKind.FeedGrinder] = new("Feed grinder", "饲料研磨机"),
+        [MachineKind.DyeVat] = new("Dye vat", "染料桶"),
+        [MachineKind.Brewing] = new("Brewing barrel", "酿酒桶"),
+        [MachineKind.Cooking] = new("Stove", "燃气灶/火锅"),
+        [MachineKind.Drone] = new("Drone", "无人机"),
+        [MachineKind.Generator] = new("Fuel generator", "燃油发电机"),
+        [MachineKind.Compost] = new("Compost bin", "堆肥箱"),
+        [MachineKind.Plants] = new("Plants", "植物"),
+    };
+
+    /// <summary>The done toast's title for each kind of machine; the ones not listed use MachineFinished.</summary>
+    public static readonly IReadOnlyDictionary<MachineKind, Phrase> DoneTitles = new Dictionary<MachineKind, Phrase>
+    {
+        [MachineKind.Brewing] = new("Brew ready", "酒已酿好"),
+        [MachineKind.Shredder] = new("Shredder finished", "粉碎机已完成"),
+        [MachineKind.RationPress] = new("Ration Press finished", "口粮压制机已完成"),
+        [MachineKind.FeedGrinder] = new("Feed ready", "饲料已做好"),
+        [MachineKind.DyeVat] = new("Dye ready", "染料已做好"),
+        [MachineKind.Cooking] = new("Dish ready", "菜已做好"),
+        [MachineKind.Drone] = new("Drone back", "无人机已返回"),
+    };
+
+    public static readonly Phrase MachineFinished = new("Machine finished", "机器已完成");
+    public static readonly Phrase GeneratorEmpty = new("Generator out of fuel", "发电机燃料耗尽");
+
+    /// <summary>Time left with days in front, and a finish time on a later day than now.</summary>
+    public static readonly Phrase DaysAndClock = new("{0}d {1}", "{0}天 {1}");
+    public static readonly Phrase LaterDayClock = new("+{0}d {1}", "+{0}天 {1}");
+
+    public static string KindName(MachineKind kind, bool isChinese) =>
+        KindNames.TryGetValue(kind, out var name) ? name.Pick(isChinese) : throw new ArgumentOutOfRangeException(nameof(kind), kind, null);
 
     public static string Name(MachineRow row, bool isChinese) => string.IsNullOrWhiteSpace(row.Name) ? KindName(row.Kind, isChinese) : row.Name;
 
@@ -165,23 +187,14 @@ public static class OverviewTexts
         _ => throw new ArgumentOutOfRangeException(nameof(outcome), outcome, null),
     };
 
-    public static string ToastTitle(DoneNote note, bool isChinese) => (note.What == DoneWhat.OutOfFuel ? new Phrase("Generator out of fuel", "发电机燃料耗尽") : note.Row.Kind switch
-    {
-        MachineKind.Brewing => new Phrase("Brew ready", "酒已酿好"),
-        MachineKind.Shredder => new Phrase("Shredder finished", "粉碎机已完成"),
-        MachineKind.RationPress => new Phrase("Ration Press finished", "口粮压制机已完成"),
-        MachineKind.FeedGrinder => new Phrase("Feed ready", "饲料已做好"),
-        MachineKind.DyeVat => new Phrase("Dye ready", "染料已做好"),
-        MachineKind.Cooking => new Phrase("Dish ready", "菜已做好"),
-        MachineKind.Drone => new Phrase("Drone back", "无人机已返回"),
-        _ => new Phrase("Machine finished", "机器已完成"),
-    }).Pick(isChinese);
+    public static string ToastTitle(DoneNote note, bool isChinese) =>
+        (note.What == DoneWhat.OutOfFuel ? GeneratorEmpty : DoneTitles.TryGetValue(note.Row.Kind, out var title) ? title : MachineFinished).Pick(isChinese);
 
     /// <summary>The machine's name, and what it made when the game names it.</summary>
     public static string ToastBody(DoneNote note, bool isChinese)
     {
         var name = Name(note.Row, isChinese);
 
-        return note.Row.Contents is Contents.Named { Name: var product } && !string.IsNullOrWhiteSpace(product) ? name + (isChinese ? "：" : ": ") + product : name;
+        return note.Row.Contents is Contents.Named { Name: var product } && !string.IsNullOrWhiteSpace(product) ? JoinTexts.Label(isChinese, name, product) : name;
     }
 }
