@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.11
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- The rush button and its message say "1 survival point" where they said "1 survival points".
+
 ## 0.9.10
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.

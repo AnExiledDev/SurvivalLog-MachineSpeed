@@ -364,6 +364,31 @@ public class OverviewViewTests
     }
 
     [Fact]
+    public void A_one_point_rush_says_point_not_points()
+    {
+        // 0.25 points an hour and every started hour counts, so a one hour job costs 1.
+        Assert.Contains("\"tip\":\"Finish now for 1 survival point\"", View(Brew(remain: 3600), points: 5));
+        Assert.Contains("\"tip\":\"Needs 1 survival point, you have 0\"", View(Brew(remain: 3600), points: 0));
+        Assert.Contains("\"tip\":\"Finish now for 3 survival points\"", View(Brew(remain: 10 * 3600), points: 5));
+    }
+
+    [Fact]
+    public void A_rushed_job_says_what_it_cost_in_either_language()
+    {
+        Assert.Equal("Finished Barrel for 1 survival point", OverviewTexts.Describe(new RushOutcome.Rushed("Barrel", 1), isChinese: false));
+        Assert.Equal("Finished Barrel for 4 survival points", OverviewTexts.Describe(new RushOutcome.Rushed("Barrel", 4), isChinese: false));
+        Assert.Equal("已花费 4 生存点完成「Barrel」", OverviewTexts.Describe(new RushOutcome.Rushed("Barrel", 4), isChinese: true));
+    }
+
+    [Fact]
+    public void A_machine_holding_items_counts_them()
+    {
+        Assert.Equal("1 item", OverviewTexts.Product(new Contents.Items(1), isChinese: false));
+        Assert.Equal("5 items", OverviewTexts.Product(new Contents.Items(5), isChinese: false));
+        Assert.Equal("5 件物品", OverviewTexts.Product(new Contents.Items(5), isChinese: true));
+    }
+
+    [Fact]
     public void Unread_survival_points_hide_the_rush_button()
     {
         Assert.Contains("\"rush\":null", View(Brew(remain: 3600), points: null));

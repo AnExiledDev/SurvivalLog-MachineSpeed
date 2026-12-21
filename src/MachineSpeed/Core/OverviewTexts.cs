@@ -50,15 +50,17 @@ public static class OverviewTexts
     public static readonly Phrase HintSwitchedOff = new("Switched off", "已关闭");
     public static readonly Phrase HeadBarAt = new("at {0}", "{0}完成");
 
-    public static readonly Phrase OneItem = new("1 item", "1 件物品");
-    public static readonly Phrase ManyItems = new("{0} items", "{0} 件物品");
+    public static readonly Counted Items = new(new("1 item", "1 件物品"), new("{0} items", "{0} 件物品"));
     public static readonly Phrase PlantCounts = new("{0} growing, {1} ready", "{0} 株生长中，{1} 株可收获");
 
     public static readonly Phrase RushLabel = new("Rush", "加速完成");
-    public static readonly Phrase RushTip = new("Finish now for {0} survival points", "花费 {0} 生存点立即完成");
-    public static readonly Phrase RushTooFewTip = new("Needs {0} survival points, you have {1}", "需要 {0} 生存点，你有 {1}");
+    public static readonly Counted RushTip = new(new("Finish now for {0} survival point", "花费 {0} 生存点立即完成"), new("Finish now for {0} survival points", "花费 {0} 生存点立即完成"));
+
+    /// <summary>{0} is the price, {1} the points the player has.</summary>
+    public static readonly Counted RushTooFewTip = new(new("Needs {0} survival point, you have {1}", "需要 {0} 生存点，你有 {1}"), new("Needs {0} survival points, you have {1}", "需要 {0} 生存点，你有 {1}"));
     public static readonly Phrase RushTooFewShort = new("Need {0}, have {1}", "需要 {0}，拥有 {1}");
-    public static readonly Phrase Rushed = new("Finished {0} for {1} survival points", "已花费 {1} 生存点完成「{0}」");
+    /// <summary>{0} is the price, {1} the machine.</summary>
+    public static readonly Counted Rushed = new(new("Finished {1} for {0} survival point", "已花费 {0} 生存点完成「{1}」"), new("Finished {1} for {0} survival points", "已花费 {0} 生存点完成「{1}」"));
     public static readonly Phrase TooFewPoints = new("Not enough survival points", "生存点不足");
     public static readonly Phrase NotRushable = new("This machine cannot be rushed now", "此机器现在无法加速完成");
     public static readonly Phrase RushFailed = new("Rush failed, nothing was spent", "加速完成失败，未花费生存点");
@@ -114,8 +116,7 @@ public static class OverviewTexts
     {
         null => "",
         Contents.Named named => named.Name,
-        Contents.Items { Count: 1 } => OneItem.Pick(isChinese),
-        Contents.Items items => ManyItems.Say(isChinese, items.Count),
+        Contents.Items items => Items.Say(isChinese, items.Count),
         Contents.Plants plants => PlantCounts.Say(isChinese, plants.Growing, plants.Ready),
         _ => throw new ArgumentOutOfRangeException(nameof(contents), contents, null),
     };
@@ -172,7 +173,7 @@ public static class OverviewTexts
 
     public static string Describe(RushOutcome outcome, bool isChinese) => outcome switch
     {
-        RushOutcome.Rushed rushed => Rushed.Say(isChinese, rushed.Name, rushed.Cost),
+        RushOutcome.Rushed rushed => Rushed.Say(isChinese, rushed.Cost, rushed.Name),
         RushOutcome.TooFew => TooFewPoints.Pick(isChinese),
         RushOutcome.NotRushable => NotRushable.Pick(isChinese),
         RushOutcome.Failed => RushFailed.Pick(isChinese),
