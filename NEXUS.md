@@ -33,7 +33,7 @@ When you change a speed, a shred, ration batch, feed batch, drone trip or dish t
 
 Machine Speed doesn't write any data of its own into your save and doesn't edit game files. A job does hold its sped-up length though, so that length can end up in your save. You can remove the mod at any time, and jobs started after that take their normal time again.
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -55,7 +55,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break the mod until it is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break the mod until it is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url] (BepInEx 6.0.0-be.788, IL2CPP). Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.[/*]
 [*]Optional: Day Length, for [font=Courier New]FollowDayLength[/font].[/*]
@@ -116,7 +116,7 @@ Machine Speed 让你设置基地里每台机器的工作速度。2 表示一项�
 
 Machine Speed 不会往存档里写入自己的数据，也不会修改游戏文件。不过加速后的工作时长保存在工作本身上，所以可能会进入你的存档。你可以随时移除模组，移除后开始的工作会恢复正常时间。
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
@@ -137,7 +137,7 @@ Machine Speed 不会往存档里写入自己的数据，也不会修改游戏文
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]（BepInEx 6.0.0-be.788，IL2CPP），请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 或更新版本。没有它本模组不会加载。它把完成通知和本模组的其他提示以弹窗显示，让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效，它的界面大小设置还能调整「机器总览」窗口的大小。[/*]
 [*]可选：「昼夜时长」（Day Length），用于 [font=Courier New]FollowDayLength[/font]。[/*]

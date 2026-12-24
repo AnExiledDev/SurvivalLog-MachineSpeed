@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.12
+
+- Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- In English, the overview says "Running now" and "Returned" where it said "Running" and "Back".
+- Made for Survival Log 1.2.24806.
+
 ## 0.9.11
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.

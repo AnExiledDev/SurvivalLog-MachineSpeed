@@ -1,0 +1,524 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "MachineSpeed.OverviewTexts.Title": {
+      "en": "Machines",
+      "zh": "机器总览",
+      "text": "機械"
+    },
+    "MachineSpeed.OverviewTexts.ButtonTip": {
+      "en": "Every machine at home: what it is making and when it is done.",
+      "zh": "基地里的所有机器：正在制作什么、何时完成。",
+      "text": "家にあるすべての機械：何を作っていて、いつ終わるかがわかります。"
+    },
+    "MachineSpeed.OverviewTexts.Away": {
+      "en": "Machines are listed at home only.",
+      "zh": "只在基地时列出机器。",
+      "text": "機械の一覧は家にいるときだけ表示されます。"
+    },
+    "MachineSpeed.OverviewTexts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "先にゲームを読み込んでください。"
+    },
+    "MachineSpeed.OverviewTexts.Empty": {
+      "en": "No machines at home yet.",
+      "zh": "基地里还没有机器。",
+      "text": "家にはまだ機械がありません。"
+    },
+    "MachineSpeed.OverviewTexts.PointsLabel": {
+      "en": "Survival Points",
+      "zh": "生存点",
+      "text": "サバイバルポイント"
+    },
+    "MachineSpeed.OverviewTexts.AtHome": {
+      "en": "{0} at home",
+      "zh": "基地里 {0} 台",
+      "text": "家に{0}台"
+    },
+    "MachineSpeed.OverviewTexts.NeedYou": {
+      "en": "{0} need you",
+      "zh": "{0} 台待处理",
+      "text": "要対応{0}件",
+      "counts": {
+        "other": "要対応{0}件"
+      }
+    },
+    "MachineSpeed.OverviewTexts.NeedsSection": {
+      "en": "Needs you",
+      "zh": "待处理",
+      "text": "要対応"
+    },
+    "MachineSpeed.OverviewTexts.WorkingSection": {
+      "en": "Working",
+      "zh": "进行中",
+      "text": "稼働中"
+    },
+    "MachineSpeed.OverviewTexts.IdleSection": {
+      "en": "Idle",
+      "zh": "闲置",
+      "text": "待機中"
+    },
+    "MachineSpeed.OverviewTexts.ToClose": {
+      "en": "to close",
+      "zh": "关闭",
+      "text": "閉じる"
+    },
+    "MachineSpeed.OverviewTexts.Running": {
+      "en": "Running now",
+      "zh": "运行中",
+      "text": "稼働中"
+    },
+    "MachineSpeed.OverviewTexts.Paused": {
+      "en": "Paused",
+      "zh": "已暂停",
+      "text": "一時停止中"
+    },
+    "MachineSpeed.OverviewTexts.Done": {
+      "en": "Done",
+      "zh": "完成",
+      "text": "完了"
+    },
+    "MachineSpeed.OverviewTexts.OutOfFuel": {
+      "en": "Out of fuel",
+      "zh": "燃料耗尽",
+      "text": "燃料切れ"
+    },
+    "MachineSpeed.OverviewTexts.DroneBack": {
+      "en": "Returned",
+      "zh": "已返回",
+      "text": "帰還済み"
+    },
+    "MachineSpeed.OverviewTexts.GeneratorOff": {
+      "en": "Off",
+      "zh": "已关闭",
+      "text": "オフ"
+    },
+    "MachineSpeed.OverviewTexts.PlantsReady": {
+      "en": "Ready",
+      "zh": "可收获",
+      "text": "準備完了"
+    },
+    "MachineSpeed.OverviewTexts.LeftWord": {
+      "en": "left",
+      "zh": "剩余",
+      "text": "残り"
+    },
+    "MachineSpeed.OverviewTexts.DoneWord": {
+      "en": "done",
+      "zh": "完成",
+      "text": "完了"
+    },
+    "MachineSpeed.OverviewTexts.FuelLeftWord": {
+      "en": "fuel left",
+      "zh": "燃料剩余",
+      "text": "燃料残り"
+    },
+    "MachineSpeed.OverviewTexts.FuelUntilWord": {
+      "en": "fuel until",
+      "zh": "燃料可用到",
+      "text": "燃料切れ"
+    },
+    "MachineSpeed.OverviewTexts.HintTakeOut": {
+      "en": "Ready to take out",
+      "zh": "可以取出",
+      "text": "取り出せます"
+    },
+    "MachineSpeed.OverviewTexts.HintDroneBack": {
+      "en": "Back with its haul",
+      "zh": "已带回物资",
+      "text": "物資を持ち帰りました"
+    },
+    "MachineSpeed.OverviewTexts.HintHarvest": {
+      "en": "Ready to harvest",
+      "zh": "可以收获",
+      "text": "収穫できます"
+    },
+    "MachineSpeed.OverviewTexts.HintAddFuel": {
+      "en": "Add fuel to restart",
+      "zh": "加燃料后继续",
+      "text": "燃料を入れると再開"
+    },
+    "MachineSpeed.OverviewTexts.HintNothingLoaded": {
+      "en": "Nothing loaded",
+      "zh": "没有放入材料",
+      "text": "材料が入っていません"
+    },
+    "MachineSpeed.OverviewTexts.HintDroneHome": {
+      "en": "Ready to send out",
+      "zh": "可以派出",
+      "text": "送り出せます"
+    },
+    "MachineSpeed.OverviewTexts.HintPaused": {
+      "en": "Paused at the machine",
+      "zh": "在机器上暂停",
+      "text": "機械側で一時停止中"
+    },
+    "MachineSpeed.OverviewTexts.HintSwitchedOff": {
+      "en": "Switched off",
+      "zh": "已关闭",
+      "text": "電源オフ"
+    },
+    "MachineSpeed.OverviewTexts.HeadBarAt": {
+      "en": "at {0}",
+      "zh": "{0}完成",
+      "text": "{0}に完了"
+    },
+    "MachineSpeed.OverviewTexts.Items.One": {
+      "en": "1 item",
+      "zh": "1 件物品",
+      "text": "アイテム1個"
+    },
+    "MachineSpeed.OverviewTexts.Items.Many": {
+      "en": "{0} items",
+      "zh": "{0} 件物品",
+      "text": "アイテム{0}個",
+      "counts": {
+        "other": "アイテム{0}個"
+      }
+    },
+    "MachineSpeed.OverviewTexts.PlantCounts": {
+      "en": "{0} growing, {1} ready",
+      "zh": "{0} 株生长中，{1} 株可收获",
+      "text": "生育中{0}、収穫可{1}"
+    },
+    "MachineSpeed.OverviewTexts.RushLabel": {
+      "en": "Rush",
+      "zh": "加速完成",
+      "text": "急ぐ"
+    },
+    "MachineSpeed.OverviewTexts.RushTip.One": {
+      "en": "Finish now for {0} survival point",
+      "zh": "花费 {0} 生存点立即完成",
+      "text": "サバイバルポイント{0}で今すぐ完了"
+    },
+    "MachineSpeed.OverviewTexts.RushTip.Many": {
+      "en": "Finish now for {0} survival points",
+      "zh": "花费 {0} 生存点立即完成",
+      "text": "サバイバルポイント{0}で今すぐ完了",
+      "counts": {
+        "other": "サバイバルポイント{0}で今すぐ完了"
+      }
+    },
+    "MachineSpeed.OverviewTexts.RushTooFewTip.One": {
+      "en": "Needs {0} survival point, you have {1}",
+      "zh": "需要 {0} 生存点，你有 {1}",
+      "text": "サバイバルポイントが{0}必要です(所持数{1})"
+    },
+    "MachineSpeed.OverviewTexts.RushTooFewTip.Many": {
+      "en": "Needs {0} survival points, you have {1}",
+      "zh": "需要 {0} 生存点，你有 {1}",
+      "text": "サバイバルポイントが{0}必要です(所持数{1})",
+      "counts": {
+        "other": "サバイバルポイントが{0}必要です(所持数{1})"
+      }
+    },
+    "MachineSpeed.OverviewTexts.RushTooFewShort": {
+      "en": "Need {0}, have {1}",
+      "zh": "需要 {0}，拥有 {1}",
+      "text": "必要{0}、所持{1}"
+    },
+    "MachineSpeed.OverviewTexts.Rushed.One": {
+      "en": "Finished {1} for {0} survival point",
+      "zh": "已花费 {0} 生存点完成「{1}」",
+      "text": "サバイバルポイント{0}で{1}を完了しました"
+    },
+    "MachineSpeed.OverviewTexts.Rushed.Many": {
+      "en": "Finished {1} for {0} survival points",
+      "zh": "已花费 {0} 生存点完成「{1}」",
+      "text": "サバイバルポイント{0}で{1}を完了しました",
+      "counts": {
+        "other": "サバイバルポイント{0}で{1}を完了しました"
+      }
+    },
+    "MachineSpeed.OverviewTexts.TooFewPoints": {
+      "en": "Not enough survival points",
+      "zh": "生存点不足",
+      "text": "サバイバルポイントが足りません"
+    },
+    "MachineSpeed.OverviewTexts.NotRushable": {
+      "en": "This machine cannot be rushed now",
+      "zh": "此机器现在无法加速完成",
+      "text": "この機械は今は急がせられません"
+    },
+    "MachineSpeed.OverviewTexts.RushFailed": {
+      "en": "Rush failed, nothing was spent",
+      "zh": "加速完成失败，未花费生存点",
+      "text": "急がせるのに失敗しました。ポイントは減っていません"
+    },
+    "MachineSpeed.OverviewTexts.CollectLabel": {
+      "en": "Collect",
+      "zh": "收取",
+      "text": "回収"
+    },
+    "MachineSpeed.OverviewTexts.CollectQueued": {
+      "en": "Going to collect from {0}",
+      "zh": "前往「{0}」收取",
+      "text": "{0}へ回収に向かいます"
+    },
+    "MachineSpeed.OverviewTexts.NothingToCollect": {
+      "en": "Nothing to collect here now",
+      "zh": "这台机器现在没有可收取的东西",
+      "text": "今ここで回収できる物はありません"
+    },
+    "MachineSpeed.OverviewTexts.CollectFailed": {
+      "en": "Could not send your survivor to collect",
+      "zh": "无法前往收取",
+      "text": "生存者を回収に向かわせられませんでした"
+    },
+    "MachineSpeed.OverviewTexts.ToastSource": {
+      "en": "Machine Speed",
+      "zh": "机器加速",
+      "text": "Machine Speed"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.Shredder": {
+      "en": "Shredder",
+      "zh": "粉碎机",
+      "text": "シュレッダー"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.RationPress": {
+      "en": "Ration Press",
+      "zh": "口粮压制机",
+      "text": "レーションプレス"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.FeedGrinder": {
+      "en": "Feed grinder",
+      "zh": "饲料研磨机",
+      "text": "飼料粉砕機"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.DyeVat": {
+      "en": "Dye vat",
+      "zh": "染料桶",
+      "text": "染料桶"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.Brewing": {
+      "en": "Brewing barrel",
+      "zh": "酿酒桶",
+      "text": "醸造樽"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.Cooking": {
+      "en": "Stove",
+      "zh": "燃气灶/火锅",
+      "text": "コンロ"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.Drone": {
+      "en": "Drone",
+      "zh": "无人机",
+      "text": "ドローン"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.Generator": {
+      "en": "Fuel generator",
+      "zh": "燃油发电机",
+      "text": "燃料発電機"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.Compost": {
+      "en": "Compost bin",
+      "zh": "堆肥箱",
+      "text": "堆肥箱"
+    },
+    "MachineSpeed.OverviewTexts.KindNames.Plants": {
+      "en": "Plants",
+      "zh": "植物",
+      "text": "作物"
+    },
+    "MachineSpeed.OverviewTexts.DoneTitles.Brewing": {
+      "en": "Brew ready",
+      "zh": "酒已酿好",
+      "text": "醸造完了"
+    },
+    "MachineSpeed.OverviewTexts.DoneTitles.Shredder": {
+      "en": "Shredder finished",
+      "zh": "粉碎机已完成",
+      "text": "シュレッダー完了"
+    },
+    "MachineSpeed.OverviewTexts.DoneTitles.RationPress": {
+      "en": "Ration Press finished",
+      "zh": "口粮压制机已完成",
+      "text": "レーションプレス完了"
+    },
+    "MachineSpeed.OverviewTexts.DoneTitles.FeedGrinder": {
+      "en": "Feed ready",
+      "zh": "饲料已做好",
+      "text": "飼料ができました"
+    },
+    "MachineSpeed.OverviewTexts.DoneTitles.DyeVat": {
+      "en": "Dye ready",
+      "zh": "染料已做好",
+      "text": "染料ができました"
+    },
+    "MachineSpeed.OverviewTexts.DoneTitles.Cooking": {
+      "en": "Dish ready",
+      "zh": "菜已做好",
+      "text": "料理ができました"
+    },
+    "MachineSpeed.OverviewTexts.DoneTitles.Drone": {
+      "en": "Drone back",
+      "zh": "无人机已返回",
+      "text": "ドローン帰還"
+    },
+    "MachineSpeed.OverviewTexts.MachineFinished": {
+      "en": "Machine finished",
+      "zh": "机器已完成",
+      "text": "機械の作業完了"
+    },
+    "MachineSpeed.OverviewTexts.GeneratorEmpty": {
+      "en": "Generator out of fuel",
+      "zh": "发电机燃料耗尽",
+      "text": "発電機の燃料切れ"
+    },
+    "MachineSpeed.OverviewTexts.DaysAndClock": {
+      "en": "{0}d {1}",
+      "zh": "{0}天 {1}",
+      "text": "{0}日 {1}"
+    },
+    "MachineSpeed.OverviewTexts.LaterDayClock": {
+      "en": "+{0}d {1}",
+      "zh": "+{0}天 {1}",
+      "text": "+{0}日 {1}"
+    },
+    "MachineSpeed.about.Name": {
+      "en": "Machine Speed",
+      "zh": "机器加速",
+      "text": "Machine Speed"
+    },
+    "MachineSpeed.about.Description": {
+      "en": "Sets how fast the machines at your base work, and how much they make: the shredder, the Ration Press, the feed grinder, the dye vat, compost bins, plant growth, drone trips, brewing and cooking. Adds a Machines window with every machine's time left, done notices and a Rush button.",
+      "zh": "设置基地里各台机器的工作速度和产量：粉碎机、口粮压制机、饲料研磨机、染料桶、堆肥箱、植物生长、无人机出行、酿酒和烹饪。新增「机器总览」窗口，显示每台机器的剩余时间，还有完成通知和「加速完成」按钮。",
+      "text": "家の機械が動く速さと、作る量を設定します。対象はシュレッダー、レーションプレス、飼料粉砕機、染料桶、堆肥箱、作物の成長、ドローンの往復、醸造、料理です。すべての機械の残り時間がわかる「機械」ウィンドウ、完了の通知、「急ぐ」ボタンも追加します。"
+    },
+    "MachineSpeed.config.Amounts.ShredderOutput": {
+      "en": "How many items the shredder gives for each item it shreds: 1 is the game's amount, 2 is twice as many. Fractions add up over time, so 1.5 gives 1 and 2 in turn. From 1 to 100: less than 1 counts as 1, more than 100 counts as 100.",
+      "zh": "粉碎机每粉碎一件物品给出的产出数量：1 为游戏原量，2 为两倍。小数部分会累计，所以 1.5 会轮流给出 1 和 2。范围 1 到 100：小于 1 按 1 计算，大于 100 按 100 计算。",
+      "text": "シュレッダーがアイテムを1個処理するごとに出るアイテムの数です。1はゲーム本来の量、2は2倍です。端数は積み重なるので、1.5なら1と2が交互になります。1から100まで。1未満は1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.RationPressOutput": {
+      "en": "How many ration blocks and crumbs the Ration Press makes from a batch: 1 is the game's amount, 2 is twice as many. Fractions add up over time, so 1.5 gives 1 and 2 in turn. From 1 to 100: less than 1 counts as 1, more than 100 counts as 100.",
+      "zh": "口粮压制机每批做出的口粮块和碎屑数量：1 为游戏原量，2 为两倍。小数部分会累计，所以 1.5 会轮流给出 1 和 2。范围 1 到 100：小于 1 按 1 计算，大于 100 按 100 计算。",
+      "text": "レーションプレスが1回で作るレーションブロックとくずの数です。1はゲーム本来の量、2は2倍です。端数は積み重なるので、1.5なら1と2が交互になります。1から100まで。1未満は1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.BrewingOutput": {
+      "en": "How many bottles a brewing barrel gives for a brew: 1 is the game's amount, 2 is twice as many. Fractions add up over time, so 1.5 gives 1 and 2 in turn. From 1 to 100: less than 1 counts as 1, more than 100 counts as 100.",
+      "zh": "酿酒桶每次酿造得到的瓶数：1 为游戏原量，2 为两倍。小数部分会累计，所以 1.5 会轮流给出 1 和 2。范围 1 到 100：小于 1 按 1 计算，大于 100 按 100 计算。",
+      "text": "醸造樽が1回の醸造で作る瓶の数です。1はゲーム本来の量、2は2倍です。端数は積み重なるので、1.5なら1と2が交互になります。1から100まで。1未満は1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.CompostOutput": {
+      "en": "How much compost a compost bin makes from the food that rots in it: 1 is the game's amount, 2 is twice as much. Extra compost that does not fit in the bin is lost. Fractions add up over time, so 1.5 gives 1 and 2 in turn. From 1 to 100: less than 1 counts as 1, more than 100 counts as 100.",
+      "zh": "堆肥箱用其中腐烂的食物做出的堆肥数量：1 为游戏原量，2 为两倍。箱内放不下的额外堆肥会丢失。小数部分会累计，所以 1.5 会轮流给出 1 和 2。范围 1 到 100：小于 1 按 1 计算，大于 100 按 100 计算。",
+      "text": "堆肥箱が中で腐った食べ物から作る堆肥の量です。1はゲーム本来の量、2は2倍です。増えた堆肥のうち、箱に入りきらない分は失われます。端数は積み重なるので、1.5なら1と2が交互になります。1から100まで。1未満は1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.HarvestOutput": {
+      "en": "How many crops a harvest gives, by hand or by robot: 1 is the game's amount, 2 is twice as many. Seeds are not changed. Fractions add up over time, so 1.5 gives 1 and 2 in turn. From 1 to 100: less than 1 counts as 1, more than 100 counts as 100.",
+      "zh": "每次收获（手动或机器人）得到的作物数量：1 为游戏原量，2 为两倍。种子数量不变。小数部分会累计，所以 1.5 会轮流给出 1 和 2。范围 1 到 100：小于 1 按 1 计算，大于 100 按 100 计算。",
+      "text": "手動またはロボットによる1回の収穫で得られる作物の数です。1はゲーム本来の量、2は2倍です。種の数は変わりません。端数は積み重なるので、1.5なら1と2が交互になります。1から100まで。1未満は1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.BarrelCapacity": {
+      "en": "The most bottles a brewing barrel can make in one brew: 1 is the game's limit, 2 doubles it, rounded to whole bottles. The extra bottles still need enough ingredients, and the barrel's ingredient slots do not change. From 1 to 100: less than 1 counts as 1, more than 100 counts as 100.",
+      "zh": "酿酒桶一次酿造最多能出的瓶数：1 为游戏上限，2 为两倍，按整瓶取整。多出的瓶数仍需足够的原料，酿酒桶的原料格数不变。范围 1 到 100：小于 1 按 1 计算，大于 100 按 100 计算。",
+      "text": "醸造樽が1回の醸造で作れる瓶の上限です。1はゲーム本来の上限、2は2倍で、瓶の数は整数に丸めます。増えた瓶の分も材料は十分に必要で、醸造樽の材料枠の数は変わりません。1から100まで。1未満は1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.RobotCharging": {
+      "en": "How fast robots charge: 1 is the game's rate, 2 is twice as fast. Drones do not charge, so they are not changed. From 0.1 to 100: 0 or less counts as 1, between 0 and 0.1 counts as 0.1, more than 100 counts as 100.",
+      "zh": "机器人充电的速度：1 为游戏原速，2 为两倍速。无人机不充电，因此不受影响。范围 0.1 到 100：0 或更小按 1 计算，0 到 0.1 之间按 0.1 计算，大于 100 按 100 计算。",
+      "text": "ロボットの充電の速さです。1はゲーム本来の速さ、2は2倍の速さです。ドローンは充電しないので変わりません。0.1から100まで。0以下は1、0から0.1の間は0.1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.FridgeStrength": {
+      "en": "How strongly powered fridges and freezers slow spoiling: 2 makes food in them spoil half as fast, 0.5 twice as fast. Food in a fridge never spoils faster than outside one, or slower than in a sealed cold store. In a cold room the game uses whichever is colder, the room or the fridge. From 0.1 to 100: 0 or less counts as 1, between 0 and 0.1 counts as 0.1, more than 100 counts as 100.",
+      "zh": "通电的冰箱和冰柜减缓食物腐烂的强度：2 让其中食物的腐烂速度减半，0.5 让腐烂速度加倍。冰箱里的食物不会比冰箱外腐烂得更快，也不会比密封冷库里更慢。在寒冷房间里，游戏取房间和冰箱中更冷的一方。范围 0.1 到 100：0 或更小按 1 计算，0 到 0.1 之间按 0.1 计算，大于 100 按 100 计算。",
+      "text": "電力の入った冷蔵庫と冷凍庫が、食べ物の傷みをどれだけ遅らせるかです。2なら中の食べ物が傷む速さは半分、0.5なら2倍になります。冷蔵庫の食べ物が外より早く傷むことはなく、密閉された冷蔵倉庫より遅くなることもありません。寒い部屋では、部屋と冷蔵庫のうち温度の低いほうが使われます。0.1から100まで。0以下は1、0から0.1の間は0.1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Amounts.EquipmentWear": {
+      "en": "How much durability defense devices lose to wear and attacks: 1 is the game's amount, 0.5 is half, 0 means no wear, 2 is twice as much. Doors and windows are not changed. The wear line in the wave report still shows the normal amount. Fractions of a point add up over later hits. From 0 to 100: less than 0 counts as 1, more than 100 counts as 100.",
+      "zh": "防御装置因损耗和攻击失去的耐久：1 为游戏原量，0.5 为一半，0 为无损耗，2 为两倍。门窗不受影响。波次战报的「装置损耗」仍显示原本的数值。小数部分会在之后的受损中累计。范围 0 到 100：小于 0 按 1 计算，大于 100 按 100 计算。",
+      "text": "防衛装置が損耗や攻撃で失う耐久度の量です。1はゲーム本来の量、0.5は半分、0は損耗なし、2は2倍です。ドアと窓は変わりません。ウェーブの報告にある損耗の項目には、通常の量が表示されたままです。1に満たない端数は、その後のダメージに積み重なります。0から100まで。0未満は1、100を超える値は100として扱います。"
+    },
+    "MachineSpeed.config.Interface.UiScale": {
+      "en": "How big Machine Speed's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Machine Speed 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Machine Speedのウィンドウ、パネル、メッセージの大きさ(パーセント)。75から200まで。0にするとExiled's ToolkitのUiScale設定を使います。"
+    },
+    "MachineSpeed.config.Machines.Shredder": {
+      "en": "Speed of the shredder. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "粉碎机的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "シュレッダーの速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.RationPress": {
+      "en": "Speed of the Ration Press. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "口粮压制机的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "レーションプレスの速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.FeedGrinder": {
+      "en": "Speed of the feed grinder. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "饲料研磨机的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "飼料粉砕機の速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.DyeVat": {
+      "en": "Speed of the dye vat. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "染料桶的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "染料桶の速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.PlantGrowth": {
+      "en": "Speed of plant growth. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "植物生长的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "作物が育つ速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.DroneTrips": {
+      "en": "Speed of drone trips: a faster trip brings the drone back sooner. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "无人机出行的速度：越快，无人机越早返回。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "ドローンの往復の速さです。速いほどドローンが早く戻ります。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.Brewing": {
+      "en": "Speed of brewing alcohol. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "酿酒的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "酒を醸造する速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.Cooking": {
+      "en": "Speed of cooking at a stove or hot pot. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "在燃气灶或火锅上烹饪的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "コンロや火鍋で料理する速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.Compost": {
+      "en": "Speed of compost bins turning food into compost. From 0.25 to 100000: 1 is the game's pace, 2 is twice as fast, a very high number makes it almost instant. 0 or less counts as 1.",
+      "zh": "堆肥箱把食物变成堆肥的速度。范围 0.25 到 100000：1 为游戏原速，2 为两倍速，数值很大时几乎立即完成。0 或更小按 1 计算。",
+      "text": "堆肥箱が食べ物を堆肥に変える速さです。0.25から100000まで。1はゲーム本来の速さ、2は2倍の速さで、とても大きな数にするとほぼ一瞬で終わります。0以下は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.CookingFuel": {
+      "en": "How much fuel a stove or hot pot uses for each dish, whatever the cooking speed: 1 is the game's amount, 0.5 is half, 0 uses none, 2 is twice as much. From 0 to 20, and less than 0 counts as 1.",
+      "zh": "燃气灶或火锅每道菜消耗的燃料，与烹饪速度无关：1 为游戏原量，0.5 为一半，0 不消耗，2 为两倍。范围 0 到 20，小于 0 按 1 计算。",
+      "text": "コンロや火鍋が料理1品ごとに使う燃料の量です。料理の速さには左右されません。1はゲーム本来の量、0.5は半分、0は消費なし、2は2倍です。0から20まで。0未満は1として扱います。"
+    },
+    "MachineSpeed.config.Machines.Preset": {
+      "en": "Sets every machine speed at once. Custom uses the speed you set for each machine. The others set every machine to normal speed (Default), 2x (Relaxed), 5x (Fast) or 100000x (Instant), which is almost instant. The preset does not change CookingFuel.",
+      "zh": "一次设置所有机器的速度。Custom 使用你为每台机器设的速度。其他预设把所有机器设为正常速度（Default）、两倍速（Relaxed）、五倍速（Fast）或 100000 倍速（Instant，几乎立即完成）。预设不会改动 CookingFuel。",
+      "text": "すべての機械の速さをまとめて設定します。Customでは機械ごとに設定した速さを使います。ほかは、すべての機械を通常の速さ(Default)、2倍(Relaxed)、5倍(Fast)、100000倍(Instant、ほぼ一瞬で完了)にします。プリセットを変えてもCookingFuelは変わりません。"
+    },
+    "MachineSpeed.config.Machines.FollowDayLength": {
+      "en": "For the Day Length mod. When it makes days longer or shorter, machines keep the same pace in real time. With days twice as long, every machine speed is doubled, on top of the preset. It picks up Day Length's setting when a save loads. Does nothing without Day Length. CookingFuel is not changed.",
+      "zh": "配合「昼夜时长」模组使用。它让一天变长或变短时，机器在现实时间里的工作节奏保持不变。一天变为两倍长时，所有机器速度也翻倍，并叠加在预设之上。读取存档时跟随「昼夜时长」的设置。未安装「昼夜时长」时不起作用。CookingFuel 不受影响。",
+      "text": "Day Length用の設定です。Day Lengthで1日が長くなったり短くなったりしても、機械は現実の時間で同じペースを保ちます。1日が2倍の長さなら、すべての機械の速さがプリセットの速さからさらに2倍になります。Day Lengthの設定はセーブデータを読み込むときに反映されます。Day Lengthがなければ何も起こりません。CookingFuelは変わりません。"
+    },
+    "MachineSpeed.config.Machines.ShredderAutoStart": {
+      "en": "Start an idle shredder by itself when you put items into it, as if you pressed Start. Taking items out does not start it, so a shredder you stopped stays stopped until you add more. It still needs power and room for what it makes.",
+      "zh": "向闲置的粉碎机放入物品时自动开始粉碎，如同按下开始按钮。取出物品不会让它开始，所以你停下的粉碎机在再次放入物品前保持停止。粉碎机仍需要电力和放产物的空间。",
+      "text": "待機中のシュレッダーにアイテムを入れると、「開始」を押したときのように自動で動き出します。アイテムを取り出しても動き出さないので、自分で止めたシュレッダーは、アイテムを追加するまで止まったままです。電力と、できた物を入れる空きは必要です。"
+    },
+    "MachineSpeed.config.Overview.Toasts": {
+      "en": "Show a notice when a machine finishes, a drone comes back or a fuel generator runs out of fuel. Clicking it opens the Machines window.",
+      "zh": "机器完成、无人机返回或燃油发电机燃料耗尽时显示通知，点击通知打开「机器总览」窗口。",
+      "text": "機械の作業が終わったとき、ドローンが戻ったとき、燃料発電機の燃料が切れたときに通知を表示します。通知をクリックすると「機械」ウィンドウが開きます。"
+    },
+    "MachineSpeed.config.Overview.RushPointsPerHour": {
+      "en": "Survival points the Rush button in the Machines window costs for each game hour a job has left. The cost is rounded up to whole points, at least 1. From 0.01 to 1000, and 0 or less counts as 0.25.",
+      "zh": "「机器总览」窗口中「加速完成」按钮按任务剩余的每个游戏小时花费的生存点。花费向上取整，至少 1 点。范围 0.01 到 1000，0 或更小按 0.25 计算。",
+      "text": "「機械」ウィンドウの「急ぐ」ボタンで使うサバイバルポイントです。作業の残り時間について、ゲーム内の1時間あたりの量を設定します。合計は整数に切り上げ、最低1です。0.01から1000まで。0以下は0.25として扱います。"
+    },
+    "MachineSpeed.config.Overview.FinishClock": {
+      "en": "Show the game time a job will be done instead of the time it has left, in the Machines window and in the timers over plants, brewing barrels and dye vats.",
+      "zh": "在「机器总览」窗口以及植物、酿酒桶和染料桶上方的计时中，显示任务完成时的游戏时间，而不是剩余时间。",
+      "text": "「機械」ウィンドウと、作物、醸造樽、染料桶の上のタイマーに、残り時間ではなく作業が終わるゲーム内の時刻を表示します。"
+    }
+  }
+}

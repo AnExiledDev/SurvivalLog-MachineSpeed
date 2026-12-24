@@ -5,7 +5,7 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/2-changes-stay.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
+[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
 [url=https://sldb.core-directive.com/mods/machine-speed/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
 
 [h2]Before you subscribe[/h2]
@@ -14,7 +14,7 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.38.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Base machines keep you waiting in Survival Log. Machine Speed lets you choose how fast each machine works and how much it makes. Every speed starts at 1, and at 1 the mod leaves that machine alone, so only what you change is changed.
@@ -27,6 +27,7 @@ Base machines keep you waiting in Survival Log. Machine Speed lets you choose ho
 [*][b]Rush and Collect:[/b] finish a running job right away for survival points, or send your survivor to take out a finished dish or brew.[/*]
 [*][b]Done notices and presets:[/b] a notice when a machine finishes, and presets that set every speed at once.[/*]
 [*][b]Follow Day Length:[/b] with the Day Length mod, machines keep the same real-time pace on longer or shorter days.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -46,7 +47,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\machine-speed.log.
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.38.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 在 Survival Log 里，基地的机器总让你等。Machine Speed 让你设置每台机器的工作速度和产量。每项速度默认都是 1，为 1 时模组完全不改动那台机器，所以只有你改过的才会变。
@@ -59,6 +60,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\machine-speed.log.
 [*][b]加速完成和收取：[/b]花生存点立即完成正在进行的工作，或让幸存者去取出做好的菜和酒。[/*]
 [*][b]完成通知和预设：[/b]机器完成时会弹出通知，预设可以一次设置所有速度。[/*]
 [*][b]跟随昼夜时长：[/b]配合 Day Length 模组，白天变长或变短时机器仍保持同样的现实时间节奏。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

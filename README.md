@@ -40,6 +40,8 @@ Machine Speed doesn't write any data of its own into your save and doesn't edit 
 
 All settings are listed in [CONFIG.md](CONFIG.md).
 
+The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+
 ## Known issues
 
 - When you change a speed while a brew or dye job is running, the timer over the machine catches up at the next game hour. The panel shows the new time right away.
@@ -56,7 +58,7 @@ All settings are listed in [CONFIG.md](CONFIG.md).
 
 ## Requirements
 
-- Survival Log 1.2.24510. A game update can break the mod until it is updated.
+- Survival Log 1.2.24806. A game update can break the mod until it is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.38.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.
 - Optional: Day Length, for `FollowDayLength`.

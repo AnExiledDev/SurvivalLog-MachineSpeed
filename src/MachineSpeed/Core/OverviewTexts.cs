@@ -26,12 +26,12 @@ public static class OverviewTexts
     public static readonly Phrase IdleSection = new("Idle", "闲置");
     public static readonly Phrase ToClose = new("to close", "关闭");
 
-    public static readonly Phrase Running = new("Running", "运行中");
+    public static readonly Phrase Running = new("Running now", "运行中");
     public static readonly Phrase Paused = new("Paused", "已暂停");
     public static readonly Phrase Idle = new("Idle", "闲置");
     public static readonly Phrase Done = new("Done", "完成");
     public static readonly Phrase OutOfFuel = new("Out of fuel", "燃料耗尽");
-    public static readonly Phrase DroneBack = new("Back", "已返回");
+    public static readonly Phrase DroneBack = new("Returned", "已返回");
     public static readonly Phrase GeneratorOff = new("Off", "已关闭");
     public static readonly Phrase PlantsReady = new("Ready", "可收获");
 
