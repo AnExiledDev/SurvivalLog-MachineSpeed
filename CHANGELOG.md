@@ -7,7 +7,7 @@
 - A new Settings tab changes the preset, each machine's speed, the amounts and the other options. It shows how fast each machine runs right now, with Day Length counted in.
 - Collect all sends your survivor to every finished dish and brew.
 - Needs Exiled's Toolkit 0.51.0 or newer.
-- Made for Survival Log 1.2.25264.
+- Made for Survival Log 1.3.25706.
 
 ## 0.9.12
 
