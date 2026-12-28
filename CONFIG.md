@@ -48,7 +48,7 @@ A value below the range counts as 1. On the settings that start at 0.1, a number
 
 ## Overview
 
-The Machines button in the tool column opens a window with every machine at home. The button shows two numbers: how many machines are working, and how many are finished or out of fuel and need you. Close the window with its close button or Esc.
+The Machines button in the tool column opens a window with every machine at home. The button shows two numbers: how many machines are working, and how many are finished or out of fuel and need you. The window's Settings tab changes every setting here except `UiScale`. Close the window with its close button or Esc.
 
 | Setting | Default | What it does |
 | --- | --- | --- |

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using ExiledToolkit.Game;
+using ExiledToolkit.Web;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using MachineSpeed.Core;
@@ -34,8 +36,12 @@ internal sealed class MachineReader
     private readonly StampedCache<(IntPtr Config, string Language, bool IsChinese), (int ConfigId, MachineKind Kind), (string Name, string Icon)> _looks = new();
     private readonly StampedCache<(IntPtr Config, string Language, bool IsChinese), int, string?> _itemNames = new();
     private readonly StampedCache<(IntPtr Config, string Language, bool IsChinese), (MachineKind Kind, int ItemId), string?> _products = new();
+    private readonly StampedCache<(IntPtr Config, string Language, bool IsChinese), int, string> _itemIcons = new();
+    private readonly StampedCache<(IntPtr Config, string Language, bool IsChinese), long, string> _rooms = new();
     private readonly Pass _scan = new();
     private readonly HomeScan _home = new();
+    private Task<(IconIndex Icons, string Note)>? _iconScan;
+    private bool _areIconsNoted;
     private readonly Action<int> _visit;
     private readonly Func<bool> _isSpent;
     private readonly Func<bool> _isNeverSpent = () => false;
@@ -207,6 +213,8 @@ internal sealed class MachineReader
         _looks.Use(stamp);
         _itemNames.Use(stamp);
         _products.Use(stamp);
+        _itemIcons.Use(stamp);
+        _rooms.Use(stamp);
     }
 
     /// <summary>The scan goes on only in the same loaded game, at home, with the same tables.</summary>
@@ -292,7 +300,7 @@ internal sealed class MachineReader
                 var state = shredder.State;
                 var product = state == 0 ? null : ItemName(pass, shredder.HeadConfigId);
 
-                return TimedRow(MachineKind.Shredder, pass, furniture, state, shredder.GetRemainSeconds(pass.Now), shredder.TotalSeconds, product);
+                return TimedRow(MachineKind.Shredder, pass, furniture, state, shredder.GetRemainSeconds(pass.Now), shredder.TotalSeconds, product, shredder.HeadConfigId);
             case MachineKind.RationPress:
                 return AgentTools.GetAgentComponent<CompressorComponent>(furniture) is { } press
                     ? TimedRow(MachineKind.RationPress, pass, furniture, press.State, press.GetRemainSeconds(pass.Now), press.TotalSeconds, null)
@@ -340,7 +348,7 @@ internal sealed class MachineReader
     /// The shredder and the Ration Press share their states: 1 running, 2 paused (power off), 3 done. The feed grinder
     /// uses the first two. A running batch's TotalSeconds is already at the machine's speed.
     /// </summary>
-    private MachineRow TimedRow(MachineKind kind, Pass pass, Furniture furniture, int state, int remain, int total, string? product)
+    private MachineRow TimedRow(MachineKind kind, Pass pass, Furniture furniture, int state, int remain, int total, string? product, int productId = 0)
     {
         var (shown, isTimed) = state switch
         {
@@ -350,7 +358,7 @@ internal sealed class MachineReader
             _ => (MachineState.Idle, false),
         };
 
-        return Row(kind, pass, furniture, product, shown, isTimed ? remain : null, canRush: shown == MachineState.Running, isTimed ? total : null);
+        return Row(kind, pass, furniture, product, shown, isTimed ? remain : null, canRush: shown == MachineState.Running, isTimed ? total : null, productId);
     }
 
     /// <summary>
@@ -363,14 +371,14 @@ internal sealed class MachineReader
 
         if (state is FeedGrinderTimes.Running or FeedGrinderTimes.Paused)
         {
-            return TimedRow(MachineKind.FeedGrinder, pass, furniture, state, grinder.GetRemainSeconds(pass.Now), grinder.TotalSeconds, ItemName(pass, grinder.FrozenFeedId));
+            return TimedRow(MachineKind.FeedGrinder, pass, furniture, state, grinder.GetRemainSeconds(pass.Now), grinder.TotalSeconds, ItemName(pass, grinder.FrozenFeedId), grinder.FrozenFeedId);
         }
 
         var feed = furniture.FindFeedMillProduct();
 
         return feed == null
             ? Row(MachineKind.FeedGrinder, pass, furniture, null, MachineState.Idle, null, canRush: false)
-            : Row(MachineKind.FeedGrinder, pass, furniture, ItemName(pass, feed.ItemConfigId), MachineState.Finished, null, canRush: false);
+            : Row(MachineKind.FeedGrinder, pass, furniture, ItemName(pass, feed.ItemConfigId), MachineState.Finished, null, canRush: false, productId: feed.ItemConfigId);
     }
 
     private MachineRow BrewRow(Pass pass, Furniture furniture, BrewComponent brew)
@@ -385,11 +393,11 @@ internal sealed class MachineReader
             var remain = Countdown.Remaining(totalHours, done, BrewingPatch.Speed);
             var total = Countdown.Remaining(totalHours, 0, BrewingPatch.Speed);
 
-            return Row(MachineKind.Brewing, pass, furniture, Product(MachineKind.Brewing, brew.ResultItemId), MachineState.Running, remain, canRush: true, total);
+            return Row(MachineKind.Brewing, pass, furniture, Product(MachineKind.Brewing, brew.ResultItemId), MachineState.Running, remain, canRush: true, total, brew.ResultItemId);
         }
 
         return brew.IsDone()
-            ? Row(MachineKind.Brewing, pass, furniture, Product(MachineKind.Brewing, brew.ResultItemId), MachineState.Finished, null, canRush: false)
+            ? Row(MachineKind.Brewing, pass, furniture, Product(MachineKind.Brewing, brew.ResultItemId), MachineState.Finished, null, canRush: false, productId: brew.ResultItemId)
             : Row(MachineKind.Brewing, pass, furniture, null, MachineState.Idle, null, canRush: false);
     }
 
@@ -405,11 +413,11 @@ internal sealed class MachineReader
             var remain = Countdown.Remaining(totalHours, done, DyeVatPatch.Speed);
             var total = Countdown.Remaining(totalHours, 0, DyeVatPatch.Speed);
 
-            return Row(MachineKind.DyeVat, pass, furniture, Product(MachineKind.DyeVat, dye.ResultItemId), MachineState.Running, remain, canRush: true, total);
+            return Row(MachineKind.DyeVat, pass, furniture, Product(MachineKind.DyeVat, dye.ResultItemId), MachineState.Running, remain, canRush: true, total, dye.ResultItemId);
         }
 
         return dye.IsDone()
-            ? Row(MachineKind.DyeVat, pass, furniture, Product(MachineKind.DyeVat, dye.ResultItemId), MachineState.Finished, null, canRush: false)
+            ? Row(MachineKind.DyeVat, pass, furniture, Product(MachineKind.DyeVat, dye.ResultItemId), MachineState.Finished, null, canRush: false, productId: dye.ResultItemId)
             : Row(MachineKind.DyeVat, pass, furniture, null, MachineState.Idle, null, canRush: false);
     }
 
@@ -422,7 +430,7 @@ internal sealed class MachineReader
         {
             CookingState.Running => Row(MachineKind.Cooking, pass, furniture, null, MachineState.Running, Math.Max(0, cooking.CookDuration - (pass.Now - start)), canRush: true, cooking.CookDuration),
             CookingState.Paused => Row(MachineKind.Cooking, pass, furniture, null, MachineState.Paused, Math.Max(0, cooking.CookDuration - (cooking.PauseStartTotalSeconds - start)), canRush: false, cooking.CookDuration),
-            _ when cooking.HasPendingProduct => Row(MachineKind.Cooking, pass, furniture, GameNames.NonEmpty(cooking.PendingProductName), MachineState.Finished, null, canRush: false),
+            _ when cooking.HasPendingProduct => Row(MachineKind.Cooking, pass, furniture, GameNames.NonEmpty(cooking.PendingProductName), MachineState.Finished, null, canRush: false, productId: cooking.PendingProductItemId),
             _ => Row(MachineKind.Cooking, pass, furniture, null, MachineState.Idle, null, canRush: false),
         };
     }
@@ -476,15 +484,15 @@ internal sealed class MachineReader
         var (name, icon) = Looks(pass, MachineKind.Compost, furniture);
 
         return count > 0
-            ? new MachineRow(MachineKind.Compost, id, name, new Contents.Items(count), MachineState.Running, null, false, Icon: icon)
-            : new MachineRow(MachineKind.Compost, id, name, null, MachineState.Idle, null, false, Icon: icon);
+            ? new MachineRow(MachineKind.Compost, id, name, new Contents.Items(count), MachineState.Running, null, false, Icon: icon, Room: Room(furniture))
+            : new MachineRow(MachineKind.Compost, id, name, null, MachineState.Idle, null, false, Icon: icon, Room: Room(furniture));
     }
 
-    private MachineRow Row(MachineKind kind, Pass pass, Furniture furniture, string? product, MachineState state, double? remain, bool canRush, double? total = null)
+    private MachineRow Row(MachineKind kind, Pass pass, Furniture furniture, string? product, MachineState state, double? remain, bool canRush, double? total = null, int productId = 0)
     {
         var (name, icon) = Looks(pass, kind, furniture);
 
-        return new MachineRow(kind, furniture._InstanceId_k__BackingField, name, product == null ? null : new Contents.Named(product), state, remain, canRush, total, icon);
+        return new MachineRow(kind, furniture._InstanceId_k__BackingField, name, product == null ? null : new Contents.Named(product), state, remain, canRush, total, icon, product == null ? "" : ItemIcon(pass, productId), Room(furniture));
     }
 
     /// <summary>A kind of furniture's name and icon, from its table row; an empty name when it has none.</summary>
@@ -511,6 +519,49 @@ internal sealed class MachineReader
         _itemNames.Set(itemId, name);
 
         return name;
+    }
+
+    /// <summary>An item's picture as a path from the WebUI folder; empty when it has none or the icon files are still being looked through.</summary>
+    private string ItemIcon(Pass pass, int itemId)
+    {
+        if (itemId <= 0 || !WebIcons.IsReady) return "";
+        if (_itemIcons.TryGet(itemId, out var icon)) return icon;
+
+        var row = pass.Config.Get_Config_Item(itemId);
+
+        icon = row == null ? "" : WebIcons.Icons.Resolve(GameNames.NonEmpty(row.WebIcon) ?? GameNames.NonEmpty(row.Icon)) ?? "";
+        _itemIcons.Set(itemId, icon);
+
+        return icon;
+    }
+
+    /// <summary>The game's name for the room a machine stands in; empty when it has none. Kept until the window is opened again.</summary>
+    private string Room(Furniture furniture)
+    {
+        var id = furniture._InstanceId_k__BackingField;
+
+        if (_rooms.TryGet(id, out var room)) return room;
+
+        room = GameNames.NonEmpty(EnvAreaHelper.GetAreaDisplayName(EnvAreaHelper.GetFurnitureAreaId(furniture))) ?? "";
+        _rooms.Set(id, room);
+
+        return room;
+    }
+
+    /// <summary>The player may have moved machines, so the next read looks up their rooms again.</summary>
+    public void ForgetRooms() => _rooms.Forget();
+
+    /// <summary>Starts looking through the game's icon files on a worker thread, and logs what it found once.</summary>
+    public void WarmUpIcons()
+    {
+        if (_areIconsNoted) return;
+
+        _iconScan ??= WebIcons.StartScan();
+
+        if (!_iconScan.IsCompleted) return;
+
+        _areIconsNoted = true;
+        _log(_iconScan.Result.Note);
     }
 
     private string? Product(MachineKind kind, int resultItemId)

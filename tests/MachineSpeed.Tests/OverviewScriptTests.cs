@@ -1,3 +1,4 @@
+using MachineSpeed.Core;
 using Xunit;
 
 namespace MachineSpeed.Tests;
@@ -24,7 +25,7 @@ public class OverviewUiSizeTests
         Assert.Equal("MachineSpeed", page.Text("handed[0].options.mod"));
         Assert.Equal("mso-root", page.Text("handed[0].el.id"));
         // The mask always fills the screen; the window on it is what must fit.
-        Assert.True(page.Is("handed[0].options.fit === document.querySelector('.mso-plate')"));
+        Assert.True(page.Is("handed[0].options.fit === document.querySelector('.mso-win')"));
     }
 
     [Fact]
@@ -39,7 +40,7 @@ public class OverviewUiSizeTests
 
         Assert.False(page.Is("!!document.getElementById('mso-toast')"));
         Assert.Equal("1", page.Text("handed.length"));
-        Assert.Equal("", page.Text("document.querySelector('.mso-status').textContent"));
+        Assert.Equal("", page.Text("document.querySelector('.ex-say').textContent"));
     }
 
     [Fact]
@@ -54,7 +55,7 @@ public class OverviewUiSizeTests
 
         Assert.Equal("2", page.Text("handed.length"));
         Assert.True(page.Is("handed[1].el === document.getElementById('mso-root')"));
-        Assert.True(page.Is("handed[1].options.fit === document.querySelector('.mso-plate')"));
+        Assert.True(page.Is("handed[1].options.fit === document.querySelector('.mso-win')"));
     }
 
     [Fact]
@@ -67,7 +68,7 @@ public class OverviewUiSizeTests
         Assert.Equal("1", page.Text("window.__exiledUiWait.length"));
         Assert.Equal("mso-root", page.Text("window.__exiledUiWait[0][0].id"));
         Assert.Equal("MachineSpeed", page.Text("window.__exiledUiWait[0][1].mod"));
-        Assert.True(page.Is("window.__exiledUiWait[0][1].fit === document.querySelector('.mso-plate')"));
+        Assert.True(page.Is("window.__exiledUiWait[0][1].fit === document.querySelector('.mso-win')"));
     }
 }
 
@@ -223,45 +224,186 @@ public class OverviewLoadOrderTests
     }
 }
 
-// ===== Collect button =====
+// ===== The window =====
 
-public class OverviewCollectTests
+public class OverviewWindowTests
 {
-    private const string Done = "{ rows: [{ key: 'cook|5', kind: 'cook', id: '5', name: 'Stove', product: 'Stew', state: 'finished', stateText: 'Done', group: 'needs', icon: '', hint: 'Ready to take out', progress: null, time: null, rush: null, collect: 'Collect' }] }";
+    private static readonly ViewSettings English = new(IsChinese: false, RushPointsPerHour: 1, IsFinishClock: false, NowSeconds: 8 * 3600);
 
-    private static readonly string Collected = Done.Replace("collect: 'Collect'", "collect: ''");
+    private static readonly SpeedSettings Speeds = new(
+        Preset.Custom,
+        new[] { new MachinePace(MachineKind.Cooking, 2, 2), new MachinePace(MachineKind.Brewing, 1, 3) },
+        new[] { (Amount.BrewingOutput, 1f), (Amount.FridgeStrength, 0.5f) },
+        CookingFuel: 1,
+        IsShredderAutoStart: true,
+        IsFollowingDayLength: false,
+        IsToasting: true,
+        IsFinishClock: false,
+        RushPointsPerHour: 1);
 
-    [Fact]
-    public void A_done_row_has_a_collect_button_that_asks_the_plugin_to_collect_from_that_machine()
+    private static readonly MachineRow DoneStove = new(MachineKind.Cooking, 5, "Zq Stove", new Contents.Named("Stew"), MachineState.Finished, null, CanRush: false);
+    private static readonly MachineRow DoneBarrel = new(MachineKind.Brewing, 6, "Zq Barrel", new Contents.Named("Beer"), MachineState.Finished, null, CanRush: false);
+    private static readonly MachineRow RunningBarrel = new(MachineKind.Brewing, 7, "Zq Vat", new Contents.Named("Mead"), MachineState.Running, 3600, CanRush: true);
+    private static readonly MachineRow IdleStove = new(MachineKind.Cooking, 8, "Zq Hob", null, MachineState.Idle, null, CanRush: false);
+
+    private static OverviewView View(params MachineRow[] rows) => OverviewView.Of(new MachineRead.Home(rows, 9), English, Speeds);
+
+    private static WebScript Opened(OverviewView view)
     {
         var page = new WebScript();
-        page.Run($"window.__slmachineoverview.open({Done})");
+        page.Open(view.Changes(null)!);
 
-        Assert.Equal("Collect", page.Text("panelButton('collect', 'cook|5').textContent"));
+        return page;
+    }
 
-        page.Run("click(panelButton('collect', 'cook|5'))");
+    private static string Shown(WebScript page) => page.Text("shownText(panel())");
 
-        Assert.Equal("slmod|machinespeed|collect|cook|5", page.Text("posted[posted.length - 1]"));
+    [Fact]
+    public void A_done_machine_has_a_collect_button_that_asks_the_plugin_to_collect_from_it()
+    {
+        var page = Opened(View(DoneStove));
+
+        page.Click("panelButton('collect', 'cook|5')");
+
+        Assert.Equal("slmod|machinespeed|collect|cook|5", page.LastPosted);
     }
 
     [Fact]
-    public void A_row_with_nothing_to_collect_has_no_collect_button()
+    public void A_collected_machine_loses_its_button_when_only_that_machine_is_sent_again()
     {
-        var page = new WebScript();
-        page.Run($"window.__slmachineoverview.open({Collected})");
+        var before = View(DoneStove, RunningBarrel);
+        var page = Opened(before);
+
+        page.Show(View(DoneStove with { State = MachineState.Idle, Contents = null }, RunningBarrel).Changes(before)!);
 
         Assert.False(page.Is("panelButton('collect')"));
+        Assert.True(page.Is("panelButton('rush', 'brew|7')"));
     }
 
     [Fact]
-    public void A_collected_row_loses_its_button_when_the_next_view_comes_in()
+    public void Collect_all_is_there_only_with_more_than_one_machine_to_collect_from()
     {
-        var page = new WebScript();
-        page.Run($"window.__slmachineoverview.open({Done})");
+        Assert.False(Opened(View(DoneStove, RunningBarrel)).Is("panelButton('collectall')"));
 
-        page.Run($"window.__slmachineoverview.setData({Collected})");
+        var page = Opened(View(DoneStove, DoneBarrel));
+        page.Click("panelButton('collectall')");
 
-        Assert.False(page.Is("panelButton('collect')"));
+        Assert.Equal("slmod|machinespeed|collectall", page.LastPosted);
+    }
+
+    [Fact]
+    public void Rush_asks_for_that_machine_and_a_price_the_player_cannot_pay_is_not_pressable()
+    {
+        var page = Opened(View(RunningBarrel, RunningBarrel with { Id = 9, RemainSeconds = 20 * 3600 }));
+
+        Assert.True(page.Is("panelButton('rush', 'brew|9').disabled"));
+        Assert.Contains("Need 20, have 9", Shown(page));
+
+        page.Click("panelButton('rush', 'brew|7')");
+
+        Assert.Equal("slmod|machinespeed|rush|brew|7", page.LastPosted);
+    }
+
+    [Fact]
+    public void Picking_a_kind_lists_only_its_machines_and_all_brings_the_rest_back()
+    {
+        var page = Opened(View(DoneStove, RunningBarrel, IdleStove));
+
+        page.Click("panelButton('kind', 'brew')");
+
+        Assert.Contains("Zq Vat", Shown(page));
+        Assert.DoesNotContain("Zq Stove", Shown(page));
+
+        page.Click("panelButtons('kind')[0]");
+
+        Assert.Contains("Zq Stove", Shown(page));
+    }
+
+    [Theory]
+    [InlineData("needs", "Zq Stove")]
+    [InlineData("working", "Zq Vat")]
+    [InlineData("idle", "Zq Hob")]
+    public void A_filter_lists_only_the_machines_in_that_state(string filter, string expected)
+    {
+        var page = Opened(View(DoneStove, RunningBarrel, IdleStove));
+
+        page.Click($"panelButton('show', '{filter}')");
+
+        var cards = page.Text("Array.prototype.map.call(document.querySelectorAll('.mso-cards'), shownText).join('')");
+
+        foreach (var name in new[] { "Zq Stove", "Zq Vat", "Zq Hob" }) Assert.Equal(name == expected, cards.Contains(name));
+    }
+
+    [Fact]
+    public void Search_finds_a_machine_by_what_it_is_making()
+    {
+        var page = Opened(View(DoneStove, RunningBarrel));
+
+        page.Run("type(field('find'), 'mead')");
+
+        Assert.Contains("Zq Vat", Shown(page));
+        Assert.DoesNotContain("Zq Stove", Shown(page));
+
+        page.Run("type(field('find'), 'nothing like it')");
+
+        Assert.Contains("No machine", Shown(page));
+    }
+
+    [Fact]
+    public void Away_from_home_the_window_says_so()
+    {
+        var page = Opened(OverviewView.Of(new MachineRead.Away(), English, Speeds));
+
+        Assert.Contains(OverviewTexts.Page.Single(entry => entry.Key == "away").Phrase.En, Shown(page));
+    }
+
+    [Fact]
+    public void Every_button_on_the_settings_tab_sends_a_change_the_plugin_takes()
+    {
+        var page = Opened(View(DoneStove));
+        page.Click("panelButton('tab', 'settings')");
+
+        var count = int.Parse(page.Text("panelButtons('set').length"));
+
+        // Five presets, a minus and a plus for two machines, two amounts, the fuel and the price, and four switches.
+        Assert.Equal(5 + 2 * 6 + 4, count);
+
+        for (var i = 0; i < count; i++)
+        {
+            if (page.Is($"panelButtons('set')[{i}].disabled")) continue;
+
+            var message = "slmod|machinespeed|set|" + page.Text($"panelButtons('set')[{i}].getAttribute('data-args')");
+
+            Assert.True(OverviewCommand.Parse(message) is OverviewCommand.Set, message);
+        }
+    }
+
+    [Fact]
+    public void A_switch_asks_for_the_other_way_and_follows_what_the_plugin_sends_back()
+    {
+        var before = View(DoneStove);
+        var page = Opened(before);
+        page.Click("panelButton('tab', 'settings')");
+
+        page.Click("panelButton('set', 'Toasts|off')");
+
+        Assert.Equal("slmod|machinespeed|set|Toasts|off", page.LastPosted);
+
+        page.Show(OverviewView.Of(new MachineRead.Home(new[] { DoneStove }, 9), English, Speeds with { IsToasting = false }).Changes(before)!);
+
+        Assert.True(page.Is("panelButton('set', 'Toasts|on')"));
+    }
+
+    [Fact]
+    public void An_update_that_changes_nothing_shown_leaves_the_drawing_as_it_was()
+    {
+        var view = View(DoneStove, RunningBarrel, IdleStove);
+        var page = Opened(view);
+        page.Run("var before = drawingOf(panel())");
+
+        page.Show(view.Changes(null)!);
+
+        Assert.True(page.Is("drawingOf(panel()) === before"));
     }
 }
 

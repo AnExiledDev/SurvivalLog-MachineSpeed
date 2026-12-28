@@ -35,39 +35,6 @@
       "zh": "生存点",
       "text": "생존 포인트"
     },
-    "MachineSpeed.OverviewTexts.AtHome": {
-      "en": "{0} at home",
-      "zh": "基地里 {0} 台",
-      "text": "집에 {0}대"
-    },
-    "MachineSpeed.OverviewTexts.NeedYou": {
-      "en": "{0} need you",
-      "zh": "{0} 台待处理",
-      "text": "{0}개 조치 필요",
-      "counts": {
-        "other": "{0}개 조치 필요"
-      }
-    },
-    "MachineSpeed.OverviewTexts.NeedsSection": {
-      "en": "Needs you",
-      "zh": "待处理",
-      "text": "조치 필요"
-    },
-    "MachineSpeed.OverviewTexts.WorkingSection": {
-      "en": "Working",
-      "zh": "进行中",
-      "text": "작동 중"
-    },
-    "MachineSpeed.OverviewTexts.IdleSection": {
-      "en": "Idle",
-      "zh": "闲置",
-      "text": "대기"
-    },
-    "MachineSpeed.OverviewTexts.ToClose": {
-      "en": "to close",
-      "zh": "关闭",
-      "text": "닫기"
-    },
     "MachineSpeed.OverviewTexts.Running": {
       "en": "Running now",
       "zh": "运行中",
@@ -186,37 +153,6 @@
       "zh": "{0} 株生长中，{1} 株可收获",
       "text": "{0}개 자라는 중, {1}개 수확 가능"
     },
-    "MachineSpeed.OverviewTexts.RushLabel": {
-      "en": "Rush",
-      "zh": "加速完成",
-      "text": "서두르기"
-    },
-    "MachineSpeed.OverviewTexts.RushTip.One": {
-      "en": "Finish now for {0} survival point",
-      "zh": "花费 {0} 生存点立即完成",
-      "text": "생존 포인트 {0}점으로 지금 완료"
-    },
-    "MachineSpeed.OverviewTexts.RushTip.Many": {
-      "en": "Finish now for {0} survival points",
-      "zh": "花费 {0} 生存点立即完成",
-      "text": "생존 포인트 {0}점으로 지금 완료",
-      "counts": {
-        "other": "생존 포인트 {0}점으로 지금 완료"
-      }
-    },
-    "MachineSpeed.OverviewTexts.RushTooFewTip.One": {
-      "en": "Needs {0} survival point, you have {1}",
-      "zh": "需要 {0} 生存点，你有 {1}",
-      "text": "생존 포인트 {0}점 필요, {1}점 보유"
-    },
-    "MachineSpeed.OverviewTexts.RushTooFewTip.Many": {
-      "en": "Needs {0} survival points, you have {1}",
-      "zh": "需要 {0} 生存点，你有 {1}",
-      "text": "생존 포인트 {0}점 필요, {1}점 보유",
-      "counts": {
-        "other": "생존 포인트 {0}점 필요, {1}점 보유"
-      }
-    },
     "MachineSpeed.OverviewTexts.RushTooFewShort": {
       "en": "Need {0}, have {1}",
       "zh": "需要 {0}，拥有 {1}",
@@ -249,11 +185,6 @@
       "en": "Rush failed, nothing was spent",
       "zh": "加速完成失败，未花费生存点",
       "text": "서두르기에 실패했습니다. 포인트는 쓰지 않았습니다"
-    },
-    "MachineSpeed.OverviewTexts.CollectLabel": {
-      "en": "Collect",
-      "zh": "收取",
-      "text": "수거"
     },
     "MachineSpeed.OverviewTexts.CollectQueued": {
       "en": "Going to collect from {0}",
@@ -379,6 +310,21 @@
       "en": "+{0}d {1}",
       "zh": "+{0}天 {1}",
       "text": "+{0}일 {1}"
+    },
+    "MachineSpeed.OverviewTexts.Saved": {
+      "en": "Setting saved.",
+      "zh": "设置已保存。",
+      "text": "설정을 저장했습니다."
+    },
+    "MachineSpeed.OverviewTexts.NotSaved": {
+      "en": "That setting could not be saved.",
+      "zh": "无法保存这项设置。",
+      "text": "이 설정을 저장하지 못했습니다."
+    },
+    "MachineSpeed.OverviewTexts.Idle": {
+      "en": "Idle",
+      "zh": "闲置",
+      "text": "대기"
     },
     "MachineSpeed.about.Name": {
       "en": "Machine Speed",
@@ -519,6 +465,348 @@
       "en": "Show the game time a job will be done instead of the time it has left, in the Machines window and in the timers over plants, brewing barrels and dye vats.",
       "zh": "在「机器总览」窗口以及植物、酿酒桶和染料桶上方的计时中，显示任务完成时的游戏时间，而不是剩余时间。",
       "text": "'기계' 창과 작물, 양조통, 염색통 위의 타이머에 남은 시간 대신 작업이 끝나는 게임 시각을 표시합니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.tabSettings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "설정"
+    },
+    "MachineSpeed.OverviewTexts.Page.needs": {
+      "en": "Needs you",
+      "zh": "待处理",
+      "text": "조치 필요"
+    },
+    "MachineSpeed.OverviewTexts.Page.working": {
+      "en": "Working",
+      "zh": "进行中",
+      "text": "작동 중"
+    },
+    "MachineSpeed.OverviewTexts.Page.all": {
+      "en": "All",
+      "zh": "全部",
+      "text": "전체"
+    },
+    "MachineSpeed.OverviewTexts.Page.allMachines": {
+      "en": "All machines",
+      "zh": "所有机器",
+      "text": "모든 기계"
+    },
+    "MachineSpeed.OverviewTexts.Page.nextDone": {
+      "en": "Next to finish",
+      "zh": "下一个完成",
+      "text": "다음 완료"
+    },
+    "MachineSpeed.OverviewTexts.Page.nothingRunning": {
+      "en": "Nothing is running.",
+      "zh": "没有正在运行的机器。",
+      "text": "작동 중인 기계가 없습니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.kinds": {
+      "en": "Machines at home",
+      "zh": "基地里的机器",
+      "text": "집에 있는 기계"
+    },
+    "MachineSpeed.OverviewTexts.Page.find": {
+      "en": "Search by machine, product or room",
+      "zh": "按机器、产物或房间搜索",
+      "text": "기계, 생산물, 방으로 검색"
+    },
+    "MachineSpeed.OverviewTexts.Page.noMatch": {
+      "en": "No machines match.",
+      "zh": "没有符合的机器。",
+      "text": "맞는 기계가 없습니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.rush": {
+      "en": "Rush",
+      "zh": "加速完成",
+      "text": "서두르기"
+    },
+    "MachineSpeed.OverviewTexts.Page.collect": {
+      "en": "Collect",
+      "zh": "收取",
+      "text": "수거"
+    },
+    "MachineSpeed.OverviewTexts.Page.collectAll": {
+      "en": "Collect all",
+      "zh": "全部收取",
+      "text": "모두 수거"
+    },
+    "MachineSpeed.OverviewTexts.Page.toClose": {
+      "en": "to close",
+      "zh": "关闭",
+      "text": "닫기"
+    },
+    "MachineSpeed.OverviewTexts.Page.preset": {
+      "en": "Preset",
+      "zh": "预设",
+      "text": "프리셋"
+    },
+    "MachineSpeed.OverviewTexts.Page.presetNote": {
+      "en": "Sets every machine's speed at once. Pick Custom to set them one by one.",
+      "zh": "一次设置所有机器的速度。选择「自定义」可以逐台设置。",
+      "text": "모든 기계의 속도를 한 번에 정합니다. 하나씩 정하려면 '사용자 지정'을 고르세요."
+    },
+    "MachineSpeed.OverviewTexts.Page.Custom": {
+      "en": "Custom",
+      "zh": "自定义",
+      "text": "사용자 지정"
+    },
+    "MachineSpeed.OverviewTexts.Page.Default": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "기본"
+    },
+    "MachineSpeed.OverviewTexts.Page.Relaxed": {
+      "en": "Relaxed",
+      "zh": "轻松",
+      "text": "여유"
+    },
+    "MachineSpeed.OverviewTexts.Page.Fast": {
+      "en": "Fast",
+      "zh": "快速",
+      "text": "빠름"
+    },
+    "MachineSpeed.OverviewTexts.Page.Instant": {
+      "en": "Instant",
+      "zh": "立即完成",
+      "text": "즉시"
+    },
+    "MachineSpeed.OverviewTexts.Page.speeds": {
+      "en": "Machine speeds",
+      "zh": "机器速度",
+      "text": "기계 속도"
+    },
+    "MachineSpeed.OverviewTexts.Page.speedsNote": {
+      "en": "1x is the game's normal speed.",
+      "zh": "1x 是游戏的正常速度。",
+      "text": "1x는 게임의 평소 속도입니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.runsAt": {
+      "en": "Runs at {0}",
+      "zh": "当前速度 {0}",
+      "text": "현재 속도 {0}"
+    },
+    "MachineSpeed.OverviewTexts.Page.amounts": {
+      "en": "Amounts",
+      "zh": "数量",
+      "text": "수량"
+    },
+    "MachineSpeed.OverviewTexts.Page.amountsNote": {
+      "en": "1x is the game's normal amount.",
+      "zh": "1x 是游戏的正常数量。",
+      "text": "1x는 게임의 기본 양입니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.ShredderOutput": {
+      "en": "Shredder output",
+      "zh": "粉碎机产出",
+      "text": "파쇄기 생산량"
+    },
+    "MachineSpeed.OverviewTexts.Page.ShredderOutputNote": {
+      "en": "Items from each item it shreds.",
+      "zh": "每粉碎一件物品得到的物品。",
+      "text": "아이템 하나를 파쇄할 때 나오는 아이템."
+    },
+    "MachineSpeed.OverviewTexts.Page.RationPressOutput": {
+      "en": "Ration Press output",
+      "zh": "口粮压制机产出",
+      "text": "레이션 압축기 생산량"
+    },
+    "MachineSpeed.OverviewTexts.Page.RationPressOutputNote": {
+      "en": "Ration blocks and crumbs from each batch.",
+      "zh": "每批做出的口粮块和碎屑。",
+      "text": "한 번에 나오는 레이션 블록과 부스러기."
+    },
+    "MachineSpeed.OverviewTexts.Page.BrewingOutput": {
+      "en": "Bottles per brew",
+      "zh": "每次酿造的瓶数",
+      "text": "양조당 병 수"
+    },
+    "MachineSpeed.OverviewTexts.Page.BrewingOutputNote": {
+      "en": "Bottles you get from the same ingredients.",
+      "zh": "同样的原料得到的瓶数。",
+      "text": "같은 재료로 얻는 병 수."
+    },
+    "MachineSpeed.OverviewTexts.Page.CompostOutput": {
+      "en": "Compost made",
+      "zh": "堆肥产出",
+      "text": "퇴비 생산량"
+    },
+    "MachineSpeed.OverviewTexts.Page.CompostOutputNote": {
+      "en": "Extra compost is lost when the bin is full.",
+      "zh": "堆肥箱装满后，多出的堆肥会丢失。",
+      "text": "퇴비통이 가득 차면 남는 퇴비는 사라집니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.HarvestOutput": {
+      "en": "Crops per harvest",
+      "zh": "每次收获的作物",
+      "text": "수확당 작물 수"
+    },
+    "MachineSpeed.OverviewTexts.Page.HarvestOutputNote": {
+      "en": "Seeds are not changed.",
+      "zh": "种子数量不变。",
+      "text": "씨앗 수는 바뀌지 않습니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.BarrelCapacity": {
+      "en": "Largest brew",
+      "zh": "单次酿造上限",
+      "text": "한 번에 양조할 수 있는 양"
+    },
+    "MachineSpeed.OverviewTexts.Page.BarrelCapacityNote": {
+      "en": "The most bottles one brew can make. They still need enough ingredients.",
+      "zh": "一次酿造最多能出的瓶数，仍需足够的原料。",
+      "text": "한 번에 만들 수 있는 최대 병 수. 재료는 그만큼 필요합니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.RobotCharging": {
+      "en": "Robot charging",
+      "zh": "机器人充电",
+      "text": "로봇 충전"
+    },
+    "MachineSpeed.OverviewTexts.Page.RobotChargingNote": {
+      "en": "How fast robots charge.",
+      "zh": "机器人充电的速度。",
+      "text": "로봇이 충전되는 속도."
+    },
+    "MachineSpeed.OverviewTexts.Page.FridgeStrength": {
+      "en": "Fridges and freezers",
+      "zh": "冰箱和冰柜",
+      "text": "냉장고와 냉동고"
+    },
+    "MachineSpeed.OverviewTexts.Page.FridgeStrengthNote": {
+      "en": "At 2x, food in them spoils half as fast.",
+      "zh": "2x 时，其中的食物腐烂速度减半。",
+      "text": "2x면 안의 음식이 절반 속도로 상합니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.EquipmentWear": {
+      "en": "Defense wear",
+      "zh": "防御装置损耗",
+      "text": "방어 장치 마모"
+    },
+    "MachineSpeed.OverviewTexts.Page.EquipmentWearNote": {
+      "en": "Durability defense devices lose to wear and attacks.",
+      "zh": "防御装置因损耗和攻击失去的耐久。",
+      "text": "마모와 공격으로 방어 장치가 잃는 내구도."
+    },
+    "MachineSpeed.OverviewTexts.Page.options": {
+      "en": "Options",
+      "zh": "选项",
+      "text": "옵션"
+    },
+    "MachineSpeed.OverviewTexts.Page.fuel": {
+      "en": "Cooking fuel",
+      "zh": "烹饪燃料",
+      "text": "요리 연료"
+    },
+    "MachineSpeed.OverviewTexts.Page.fuelNote": {
+      "en": "How much fuel each dish uses. Presets do not change it.",
+      "zh": "每道菜消耗的燃料。预设不会改动它。",
+      "text": "요리 하나에 쓰는 연료의 양. 프리셋은 이 값을 바꾸지 않습니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.none": {
+      "en": "None",
+      "zh": "不消耗",
+      "text": "없음"
+    },
+    "MachineSpeed.OverviewTexts.Page.autoStart": {
+      "en": "Start the shredder by itself",
+      "zh": "自动启动粉碎机",
+      "text": "파쇄기 자동 시작"
+    },
+    "MachineSpeed.OverviewTexts.Page.autoStartNote": {
+      "en": "An idle shredder starts when you put items into it.",
+      "zh": "向闲置的粉碎机放入物品时，它会自动开始。",
+      "text": "대기 중인 파쇄기에 아이템을 넣으면 작동합니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.follow": {
+      "en": "Follow day length",
+      "zh": "跟随昼夜时长",
+      "text": "하루 길이에 맞추기"
+    },
+    "MachineSpeed.OverviewTexts.Page.followNote": {
+      "en": "Machines keep the same pace in real time when the Day Length mod changes how long a day is.",
+      "zh": "「昼夜时长」模组改变一天的长度时，机器在现实时间里的节奏保持不变。",
+      "text": "Day Length 모드가 하루 길이를 바꿔도 기계는 현실 시간 기준으로 같은 속도를 지킵니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.toasts": {
+      "en": "Show a notice when a machine finishes",
+      "zh": "机器完成时显示通知",
+      "text": "기계가 끝나면 알림 표시"
+    },
+    "MachineSpeed.OverviewTexts.Page.toastsNote": {
+      "en": "Also when a drone comes back or a generator runs out of fuel.",
+      "zh": "无人机返回或发电机燃料耗尽时也会显示。",
+      "text": "드론이 돌아오거나 발전기 연료가 떨어질 때도 표시합니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.clock": {
+      "en": "Show when jobs will be done",
+      "zh": "显示完成时间",
+      "text": "완료 시각 표시"
+    },
+    "MachineSpeed.OverviewTexts.Page.clockNote": {
+      "en": "Shows the finish time first instead of the time left, here and above plants, brewing barrels and dye vats.",
+      "zh": "优先显示完成时间而不是剩余时间，在此窗口以及植物、酿酒桶和染料桶上方都生效。",
+      "text": "이 창과 작물, 양조통, 염색통 위에 남은 시간 대신 완료 시각을 먼저 표시합니다."
+    },
+    "MachineSpeed.OverviewTexts.Page.rushPrice": {
+      "en": "Rush price",
+      "zh": "加速完成的花费",
+      "text": "서두르기 비용"
+    },
+    "MachineSpeed.OverviewTexts.Page.rushPriceNote": {
+      "en": "Survival Points for each game hour a job has left, at least 1 in all.",
+      "zh": "任务每剩余一个游戏小时花费的生存点，每次至少 1 点。",
+      "text": "남은 게임 시간 1시간마다 드는 생존 포인트. 최소 1점입니다."
+    },
+    "MachineSpeed.OverviewTexts.CollectingAll.One": {
+      "en": "Going to collect from {0} machine",
+      "zh": "前往 {0} 台机器收取",
+      "text": "기계 {0}대에서 수거하러 가는 중"
+    },
+    "MachineSpeed.OverviewTexts.CollectingAll.Many": {
+      "en": "Going to collect from {0} machines",
+      "zh": "前往 {0} 台机器收取",
+      "text": "기계 {0}대에서 수거하러 가는 중",
+      "counts": {
+        "other": "기계 {0}대에서 수거하러 가는 중"
+      }
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.atHome.One": {
+      "en": "{0} machine at home",
+      "zh": "基地里 {0} 台机器",
+      "text": "집에 기계 {0}대"
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.atHome.Many": {
+      "en": "{0} machines at home",
+      "zh": "基地里 {0} 台机器",
+      "text": "집에 기계 {0}대",
+      "counts": {
+        "other": "집에 기계 {0}대"
+      }
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.cost.One": {
+      "en": "{0} point",
+      "zh": "{0} 点",
+      "text": "{0}점"
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.cost.Many": {
+      "en": "{0} points",
+      "zh": "{0} 点",
+      "text": "{0}점",
+      "counts": {
+        "other": "{0}점"
+      }
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.needYou.One": {
+      "en": "{0} needs you",
+      "zh": "{0} 台待处理",
+      "text": "{0}개 조치 필요"
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.needYou.Many": {
+      "en": "{0} need you",
+      "zh": "{0} 台待处理",
+      "text": "{0}개 조치 필요",
+      "counts": {
+        "other": "{0}개 조치 필요"
+      }
     }
   }
 }

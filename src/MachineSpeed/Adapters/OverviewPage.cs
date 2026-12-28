@@ -19,16 +19,25 @@ internal sealed class OverviewPage
 
     public OverviewPage(Action<string> log)
     {
-        _page = new WebPage(typeof(OverviewPage).Assembly, ScriptResource, Handle, OverviewCommand.Prefix + "noscript", log) { Name = "Machines window" };
+        _page = new WebPage(typeof(OverviewPage).Assembly, ScriptResource, Handle, OverviewCommand.Prefix + "noscript", log)
+        {
+            Name = "Machines window",
+            Words = OverviewTexts.Words.Script,
+            ToolkitScripts = new[] { WebPage.Text, WebPage.Look },
+        };
     }
 
     public void KeepInstalled(double now) => _page.KeepInstalled(now);
 
     public void Install() => _page.Install();
 
-    public void Open(string viewJson) => _page.Call($"open({viewJson})");
+    /// <summary>The page says it just installed itself, so it holds no words yet.</summary>
+    public void ForgetWords() => _page.ForgetWords();
 
-    public void Show(string viewJson) => _page.Call($"setData({viewJson})");
+    public bool Open(string viewJson) => _page.Call($"open({viewJson})");
+
+    /// <summary>The parts of the view that changed.</summary>
+    public bool Show(string changesJson) => _page.Call($"setData({changesJson})");
 
     public void Close() => _page.Call("close()");
 

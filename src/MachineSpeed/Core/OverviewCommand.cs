@@ -30,6 +30,12 @@ public abstract record OverviewCommand
 
     public sealed record Collect(MachineKind Kind, long Id) : OverviewCommand;
 
+    /// <summary>Collect from every machine with a finished dish or brew.</summary>
+    public sealed record CollectAll : OverviewCommand;
+
+    /// <summary>A setting changed on the Settings tab.</summary>
+    public sealed record Set(SettingChange Change) : OverviewCommand;
+
     public static bool IsOurs(string? message) => message != null && message.StartsWith(Prefix, StringComparison.Ordinal);
 
     public static OverviewCommand? Parse(string? message)
@@ -49,6 +55,8 @@ public abstract record OverviewCommand
             ("ready", 1) => new Ready(),
             ("noscript", 1) => new NoScript(),
             ("timernoscript", 1) => new TimerNoScript(),
+            ("collectall", 1) => new CollectAll(),
+            ("set", >= 3) => SettingChange.Parse(parts.AsSpan(1)) is { } change ? new Set(change) : null,
             ("rush", 3) when MachineKinds.TryParse(parts[1], out var kind) && long.TryParse(parts[2], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var id)
                 => new Rush(kind, id),
             ("collect", 3) when MachineKinds.TryParse(parts[1], out var kind) && long.TryParse(parts[2], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var id)

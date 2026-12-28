@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0
+
+- The Machines window has a new look, the same as Cooking Hub and Crafting Hub. Your survival points, the machine that finishes next and every kind of machine you own are on the left. The machines are in the middle, with their pictures and rooms.
+- Pick a kind on the left to see only those machines, show only the ones that need you, are working or are idle, or search by machine, product or room.
+- A new Settings tab changes the preset, each machine's speed, the amounts and the other options. It shows how fast each machine runs right now, with Day Length counted in.
+- Collect all sends your survivor to every finished dish and brew.
+- Needs Exiled's Toolkit 0.51.0 or newer.
+- Made for Survival Log 1.2.25264.
+
 ## 0.9.12
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

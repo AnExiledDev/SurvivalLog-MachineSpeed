@@ -29,21 +29,22 @@ internal sealed class OverviewSession
     private readonly DoneWatch _watch = new();
     private readonly Action<string> _log;
 
-    private bool _isToasting = true;
-    private double _pointsPerHour = RushCost.DefaultPointsPerHour;
-    private bool _isFinishClock;
+    private readonly SpeedsConfig _speeds;
+    private SpeedSettings _settings;
 
     private bool _isOpen;
     private bool _isOpenAsked;
-    private string _shownView = "";
+    private OverviewView? _shownView;
     private (int Working, int Needs)? _sentBadge;
     private (bool IsLive, bool IsChinese)? _sentLive;
     private float _nextRefreshAt;
     private bool _isScanning;
     private IntPtr _world = IntPtr.Zero;
 
-    public OverviewSession(MachineReader reader, OverviewPage page, PageMailbox inbox, Action<string> log)
+    public OverviewSession(MachineReader reader, OverviewPage page, PageMailbox inbox, SpeedsConfig speeds, Action<string> log)
     {
+        _speeds = speeds;
+        _settings = speeds.Read();
         _reader = reader;
         _rusher = new Rusher(reader, log);
         _collector = new Collector(reader, log);
@@ -55,13 +56,10 @@ internal sealed class OverviewSession
 
     private static bool IsChinese => GameLanguage.IsChinese();
 
-    /// <summary>Called on the main thread at start and after each settings change; an open window is redrawn with them at once.</summary>
-    public void UseSettings(bool isToasting, double pointsPerHour, bool isFinishClock)
+    /// <summary>Called on the main thread at start and after each settings change; an open window shows them at once.</summary>
+    public void UseSettings()
     {
-        _isToasting = isToasting;
-        _pointsPerHour = RushCost.Rate(pointsPerHour);
-        _isFinishClock = isFinishClock;
-        _shownView = "";
+        _settings = _speeds.Read();
         RefreshNow();
     }
 
@@ -70,6 +68,7 @@ internal sealed class OverviewSession
         var now = HourJobs.Now;
 
         _page.KeepInstalled(now);
+        _reader.WarmUpIcons();
 
         while (_inbox.TryTake(out var message))
         {
@@ -116,7 +115,8 @@ internal sealed class OverviewSession
             _log($"Machines window command {command} failed: {ex}");
 
             if (command is OverviewCommand.Rush) Say(OverviewTexts.RushFailed.Pick(IsChinese), ExiledToolkit.ToastKind.Error);
-            if (command is OverviewCommand.Collect) Say(OverviewTexts.CollectFailed.Pick(IsChinese), ExiledToolkit.ToastKind.Error);
+            if (command is OverviewCommand.Set) Say(OverviewTexts.NotSaved.Pick(IsChinese), ExiledToolkit.ToastKind.Error);
+            if (command is OverviewCommand.Collect or OverviewCommand.CollectAll) Say(OverviewTexts.CollectFailed.Pick(IsChinese), ExiledToolkit.ToastKind.Error);
         }
     }
 
@@ -148,6 +148,13 @@ internal sealed class OverviewSession
             case OverviewCommand.Collect collect:
                 Collect(collect);
                 break;
+            case OverviewCommand.CollectAll:
+                CollectAll();
+                break;
+            case OverviewCommand.Set set:
+                _speeds.Apply(set.Change);
+                Say(OverviewTexts.Saved.Pick(IsChinese), ExiledToolkit.ToastKind.Info);
+                break;
             default:
                 throw new InvalidOperationException("unhandled Machines window command " + command);
         }
@@ -160,6 +167,7 @@ internal sealed class OverviewSession
     private void Reloaded()
     {
         _log("Machines window script ready");
+        _page.ForgetWords();
 
         if (_isOpen)
         {
@@ -169,14 +177,14 @@ internal sealed class OverviewSession
 
         _sentLive = null;
         _sentBadge = null;
-        _shownView = "";
+        _shownView = null;
         RefreshNow();
     }
 
     private void Rush(OverviewCommand.Rush rush)
     {
         var isChinese = IsChinese;
-        var outcome = _rusher.Rush(rush.Kind, rush.Id, _pointsPerHour, isChinese);
+        var outcome = _rusher.Rush(rush.Kind, rush.Id, _settings.RushPointsPerHour, isChinese);
 
         Say(OverviewTexts.Describe(outcome, isChinese), ExiledToolkit.ToastKind.Info);
         RefreshNow();
@@ -188,6 +196,32 @@ internal sealed class OverviewSession
         var isChinese = IsChinese;
 
         Say(OverviewTexts.Describe(_collector.Collect(collect.Kind, collect.Id, isChinese), isChinese), ExiledToolkit.ToastKind.Info);
+        RefreshNow();
+    }
+
+    /// <summary>Queues a walk to every machine with a finished dish or brew. One that fails is logged and the rest still go.</summary>
+    private void CollectAll()
+    {
+        var isChinese = IsChinese;
+        var queued = 0;
+        var hasFailed = false;
+
+        if (_reader.Read().Read is MachineRead.Home home)
+        {
+            foreach (var row in MachineList.Ordered(home.Rows))
+            {
+                if (!Collecting.Can(row)) continue;
+
+                var outcome = _collector.Collect(row.Kind, row.Id, isChinese);
+
+                if (outcome is CollectOutcome.Queued) queued++;
+                if (outcome is CollectOutcome.Failed) hasFailed = true;
+            }
+        }
+
+        var text = queued > 0 ? OverviewTexts.CollectingAll.Say(isChinese, queued) : (hasFailed ? OverviewTexts.CollectFailed : OverviewTexts.NothingToCollect).Pick(isChinese);
+
+        Say(text, hasFailed && queued == 0 ? ExiledToolkit.ToastKind.Error : ExiledToolkit.ToastKind.Info);
         RefreshNow();
     }
 
@@ -271,7 +305,7 @@ internal sealed class OverviewSession
 
         var notes = _watch.See(home.Rows);
 
-        if (!_isToasting) return;
+        if (!_settings.IsToasting) return;
 
         for (var i = 0; i < notes.Count; i++) _toasts.Show(notes[i], isChinese);
     }
@@ -299,6 +333,7 @@ internal sealed class OverviewSession
     {
         // Opening reads the home whole, at once, and takes the place of any read spread over frames.
         _isScanning = false;
+        _reader.ForgetRooms();
 
         var (read, nowSeconds) = _reader.Read();
         var isChinese = IsChinese;
@@ -336,19 +371,19 @@ internal sealed class OverviewSession
             return;
         }
 
-        var view = OverviewView.Write(read, new ViewSettings(isChinese, _pointsPerHour, _isFinishClock, nowSeconds));
+        // The day length can change a machine's speed with no setting changing, so an open window reads them each time.
+        _settings = _speeds.Read();
+
+        var view = OverviewView.Of(read, new ViewSettings(isChinese, _settings.RushPointsPerHour, _settings.IsFinishClock, nowSeconds), _settings);
 
         if (isOpening)
         {
+            _page.Open(view.Changes(null) ?? "{}");
             _shownView = view;
-            _page.Open(view);
 
             return;
         }
 
-        if (view == _shownView) return;
-
-        _shownView = view;
-        _page.Show(view);
+        if (view.Changes(_shownView) is { } changes && _page.Show(changes)) _shownView = view;
     }
 }

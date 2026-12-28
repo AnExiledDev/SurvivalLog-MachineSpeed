@@ -1,4 +1,5 @@
 using Jint;
+using MachineSpeed.Core;
 
 namespace MachineSpeed.Tests;
 
@@ -27,7 +28,10 @@ internal sealed class WebScript
 
         if (isToolkitFirst) LoadToolkit();
 
-        _engine.Execute(Resource(script));
+        // The window's script comes behind the Toolkit's text.js and look.js, as WebPage joins them.
+        _engine.Execute(script == Overview ? Resource("ExiledToolkit.text.js") + "\n;" + Resource("ExiledToolkit.look.js") + "\n;" + Resource(script) : Resource(script));
+
+        if (script == Overview) _engine.Execute(OverviewTexts.Words.Script(false));
     }
 
     /// <summary>The Toolkit's page API arriving, after Machine Speed's script when the test made it with isToolkitFirst false.</summary>
@@ -45,7 +49,16 @@ internal sealed class WebScript
     /// <summary>One run of the Toolkit's 250 ms page check.</summary>
     public void Poll() => Run("poll()");
 
-    public void Open() => Run("window.__slmachineoverview.open()");
+    /// <param name="view">All of a view, as OverviewView.Changes writes it when nothing was sent before.</param>
+    public void Open(string view = "") => Run($"window.__slmachineoverview.open({view})");
+
+    /// <summary>A refresh of the open window with only what changed.</summary>
+    public void Show(string changes) => Run($"window.__slmachineoverview.setData({changes})");
+
+    public void Click(string expression) => Run($"click({expression})");
+
+    /// <summary>What the script posted last.</summary>
+    public string LastPosted => Text("posted[posted.length - 1]");
 
     public void Close() => Run("window.__slmachineoverview.close()");
 

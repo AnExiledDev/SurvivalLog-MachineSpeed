@@ -21,9 +21,10 @@ Machine Speed lets you choose how fast each machine at your base works. 2 means 
 [*][b]Shredder auto-start[/b]: with [font=Courier New]ShredderAutoStart[/font] on, an idle shredder starts by itself when you put items into it.[/*]
 [*][b]Follow Day Length[/b]: if you use the Day Length mod, [font=Courier New]FollowDayLength[/font] keeps machines working at the same real-time pace on longer or shorter days.[/*]
 [*][b]Amounts[/b]: you can get more out of the shredder, Ration Press, brewing barrels, compost bins and harvests, make bigger brews, charge robots faster, make fridges and freezers keep food longer and cut the wear on defense devices.[/*]
-[*][b]Machines window[/b]: a Machines button in the tool column lists every machine at home with its picture, what it is making, the time left and when it finishes. Machines that need you come first and say what to do, then working ones with a progress bar, then idle ones. The button shows how many machines are working and how many need you. Esc closes the window.[/*]
+[*][b]Machines window[/b]: a Machines button in the tool column lists every machine at home with its picture, its room, what it is making, the time left and when it finishes. Machines that need you come first and say what to do, then working ones with a progress bar, then idle ones. The button shows how many machines are working and how many need you. You can show one kind of machine, or search by machine, product or room. Esc closes the window.[/*]
+[*][b]Settings tab[/b]: the window's Settings tab changes the preset, each machine's speed, the amounts and the other options while you play. It shows how fast each machine runs right now.[/*]
 [*][b]Rush[/b]: a Rush button in the Machines window finishes a running job right away for survival points. You set the cost with [font=Courier New]RushPointsPerHour[/font], 0.25 points per game hour left by default, and a rush always costs at least 1 point. Compost bins, plants, generators and paused jobs can't be rushed.[/*]
-[*][b]Collect[/b]: a finished dish or brew has a Collect button in the Machines window. Your survivor finishes what they're doing, then walks to the stove or brewing barrel and takes it out. Other machines are emptied at the machine as usual.[/*]
+[*][b]Collect[/b]: a finished dish or brew has a Collect button in the Machines window. Your survivor finishes what they're doing, then walks to the stove or brewing barrel and takes it out. Collect all does it for every finished dish and brew. Other machines are emptied at the machine as usual.[/*]
 [*][b]UI size[/b]: the UI size setting in Exiled's Toolkit makes the Machines window bigger or smaller, as long as it still fits on the screen. Machine Speed has its own [font=Courier New]UiScale[/font] setting if you want a different size for this mod.[/*]
 [*][b]Done notices[/b]: a notice pops up when a machine finishes, a drone comes back or a generator runs out of fuel. Click it to open the Machines window.[/*]
 [*][b]Finish clock[/b]: [font=Courier New]FinishClock[/font] shows the game time a job finishes instead of the time left.[/*]
@@ -33,7 +34,7 @@ When you change a speed, a shred, ration batch, feed batch, drone trip or dish t
 
 Machine Speed doesn't write any data of its own into your save and doesn't edit game files. A job does hold its sped-up length though, so that length can end up in your save. You can remove the mod at any time, and jobs started after that take their normal time again.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -55,9 +56,9 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24806. A game update can break the mod until it is updated.[/*]
+[*]Survival Log 1.2.25264. A game update can break the mod until it is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url] (BepInEx 6.0.0-be.788, IL2CPP). Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.[/*]
 [*]Optional: Day Length, for [font=Courier New]FollowDayLength[/font].[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
 [/list]
@@ -104,9 +105,10 @@ Machine Speed 让你设置基地里每台机器的工作速度。2 表示一项�
 [*][b]粉碎机自动开始[/b]：开启 [font=Courier New]ShredderAutoStart[/font] 后，向闲置的粉碎机放入物品时它会自动开始粉碎。[/*]
 [*][b]跟随昼夜时长[/b]：装了「昼夜时长」模组时，[font=Courier New]FollowDayLength[/font] 让机器在一天变长或变短时保持现实时间里的工作节奏。[/*]
 [*][b]产量[/b]：可以让粉碎机、口粮压制机、酿酒桶、堆肥箱和收获的产出更多，一次酿得更多，机器人充电更快，冰箱和冰柜保鲜更久，防御装置损耗更少。[/*]
-[*][b]机器总览窗口[/b]：工具栏中的「机器总览」按钮列出基地里的所有机器，显示机器图标、正在制作什么、剩余时间和完成时间。需要你处理的机器排在最前面，并写明该做什么；其次是显示进度条的进行中机器，闲置的机器排在最后。按钮上的两个数字分别表示进行中的机器数量和需要你处理的机器数量。按 Esc 关闭窗口。[/*]
+[*][b]机器总览窗口[/b]：工具栏中的「机器总览」按钮列出基地里的所有机器，显示机器图标、所在房间、正在制作什么、剩余时间和完成时间。需要你处理的机器排在最前面，并写明该做什么；其次是显示进度条的进行中机器，闲置的机器排在最后。按钮上的两个数字分别表示进行中的机器数量和需要你处理的机器数量。可以只看某一种机器，也可以按机器、产物或房间搜索。按 Esc 关闭窗口。[/*]
+[*][b]设置页[/b]：在窗口的「设置」页可以边玩边改预设、每种机器的速度、数量和其他选项，还能看到每种机器现在的实际速度。[/*]
 [*][b]加速完成[/b]：「机器总览」窗口中的「加速完成」按钮花费生存点立即完成正在进行的工作。花费由 [font=Courier New]RushPointsPerHour[/font] 设置，默认每剩余一个游戏小时 0.25 点，至少 1 点。堆肥箱、植物、发电机和已暂停的工作不能加速完成。[/*]
-[*][b]收取[/b]：「机器总览」窗口中做好的菜或酿好的酒旁有「收取」按钮。角色会在做完手头的事后走到燃气灶或酿酒桶前取出成品。其他机器仍需在机器前取出。[/*]
+[*][b]收取[/b]：「机器总览」窗口中做好的菜或酿好的酒旁有「收取」按钮。角色会在做完手头的事后走到燃气灶或酿酒桶前取出成品。「全部收取」会依次取出所有做好的菜和酒。其他机器仍需在机器前取出。[/*]
 [*][b]界面大小[/b]：可以用 Exiled's Toolkit 的界面大小设置放大或缩小「机器总览」窗口，只要窗口仍能完整显示在屏幕上。想让本模组用不同的大小，可以改 Machine Speed 自己的 [font=Courier New]UiScale[/font] 设置。[/*]
 [*][b]完成通知[/b]：机器完成、无人机返回或发电机燃料耗尽会弹出通知，点击通知打开「机器总览」窗口。[/*]
 [*][b]完成时间[/b]：[font=Courier New]FinishClock[/font] 显示工作完成时的游戏时间，而不是剩余时间。[/*]
@@ -116,7 +118,7 @@ Machine Speed 让你设置基地里每台机器的工作速度。2 表示一项�
 
 Machine Speed 不会往存档里写入自己的数据，也不会修改游戏文件。不过加速后的工作时长保存在工作本身上，所以可能会进入你的存档。你可以随时移除模组，移除后开始的工作会恢复正常时间。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
@@ -137,9 +139,9 @@ Machine Speed 不会往存档里写入自己的数据，也不会修改游戏文
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]（BepInEx 6.0.0-be.788，IL2CPP），请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 或更新版本。没有它本模组不会加载。它把完成通知和本模组的其他提示以弹窗显示，让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效，它的界面大小设置还能调整「机器总览」窗口的大小。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 或更新版本。没有它本模组不会加载。它把完成通知和本模组的其他提示以弹窗显示，让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效，它的界面大小设置还能调整「机器总览」窗口的大小。[/*]
 [*]可选：「昼夜时长」（Day Length），用于 [font=Courier New]FollowDayLength[/font]。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
 [/list]

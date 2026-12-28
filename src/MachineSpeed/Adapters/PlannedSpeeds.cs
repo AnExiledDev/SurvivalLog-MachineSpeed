@@ -40,6 +40,9 @@ internal sealed class PlannedSpeeds
     /// <summary>The speed a machine runs at now.</summary>
     public Speed For(ConfigEntry<float> machine) => SpeedPlan.Effective(Own(machine), _preset.Value, DayLengthWorld.Factor);
 
+    /// <summary>The same, without logging a setting that was not taken as written. The window asks every second.</summary>
+    public Speed Now(ConfigEntry<float> machine) => SpeedPlan.Effective(Speed.From(machine.Value), _preset.Value, DayLengthWorld.Factor);
+
     /// <summary>A setting's own speed, checked; one not taken as written is logged.</summary>
     public Speed Own(ConfigEntry<float> entry)
     {

@@ -333,6 +333,59 @@ public class OverviewViewTests
 {
     private static readonly ViewSettings English = new(IsChinese: false, RushPointsPerHour: 0.25, IsFinishClock: false, NowSeconds: 8 * 3600);
 
+    private static readonly SpeedSettings Speeds = new(Preset.Fast, new[] { new MachinePace(MachineKind.Brewing, 1, 5) }, new[] { (Amount.BrewingOutput, 1.25f) }, 1, true, false, true, false, 0.25);
+
+    // ===== Only what changed =====
+
+    [Fact]
+    public void The_same_view_again_sends_nothing()
+    {
+        Assert.Null(Whole(5, Brew(60)).Changes(Whole(5, Brew(60))));
+    }
+
+    [Fact]
+    public void One_changed_machine_is_sent_alone()
+    {
+        var other = Brew(60) with { Id = 8, Name = "Other" };
+        var json = Whole(5, Brew(60) with { State = MachineState.Paused }, other with { State = MachineState.Paused, RemainSeconds = 7200 })
+            .Changes(Whole(5, Brew(60) with { State = MachineState.Paused }, other with { State = MachineState.Paused }))!;
+
+        Assert.StartsWith("{\"rows\":[{\"key\":\"brew|8\"", json);
+        Assert.DoesNotContain("brew|7", json);
+    }
+
+    [Fact]
+    public void A_machine_that_is_gone_is_left_out_of_the_order_without_sending_the_others_again()
+    {
+        var json = Whole(5, Brew(60)).Changes(Whole(5, Brew(60), Brew(90) with { Id = 8 }));
+
+        Assert.Equal("{\"order\":[\"brew|7\"]}", json);
+    }
+
+    [Fact]
+    public void Points_that_change_are_sent_alone_when_no_price_goes_in_or_out_of_reach()
+    {
+        Assert.Equal("{\"points\":6}", Whole(6, Brew(60)).Changes(Whole(5, Brew(60))));
+    }
+
+    [Fact]
+    public void A_changed_setting_sends_the_settings_and_no_machine()
+    {
+        var read = new MachineRead.Home(new[] { Brew(60) }, 5);
+        var json = OverviewView.Of(read, English, Speeds with { CookingFuel = 0.5f }).Changes(OverviewView.Of(read, English, Speeds))!;
+
+        Assert.StartsWith("{\"speeds\":{\"preset\":\"Fast\"", json);
+        Assert.Contains("\"fuel\":0.5", json);
+        Assert.Contains("{\"kind\":\"brew\",", json);
+        Assert.Contains("\"own\":1,\"now\":5}", json);
+        Assert.Contains("{\"name\":\"BrewingOutput\",\"value\":1.25}", json);
+        Assert.DoesNotContain("\"rows\"", json);
+    }
+
+    private static OverviewView Whole(int points, params MachineRow[] rows) => OverviewView.Of(new MachineRead.Home(rows, points), English, Speeds);
+
+    // ===== What a row says =====
+
     [Fact]
     public void A_row_with_no_name_of_its_own_is_called_by_its_kind()
     {
@@ -352,7 +405,7 @@ public class OverviewViewTests
     {
         var json = View(Brew(remain: 10 * 3600), points: 3);
 
-        Assert.Contains("\"rush\":{\"label\":\"Rush\",\"cost\":\"3\",\"ok\":true", json);
+        Assert.Contains("\"rush\":{\"cost\":3,\"ok\":true", json);
     }
 
     [Fact]
@@ -360,16 +413,7 @@ public class OverviewViewTests
     {
         var json = View(Brew(remain: 10 * 3600), points: 2);
 
-        Assert.Contains("\"ok\":false,\"tip\":\"Needs 3 survival points, you have 2\",\"why\":\"Need 3, have 2\"", json);
-    }
-
-    [Fact]
-    public void A_one_point_rush_says_point_not_points()
-    {
-        // 0.25 points an hour and every started hour counts, so a one hour job costs 1.
-        Assert.Contains("\"tip\":\"Finish now for 1 survival point\"", View(Brew(remain: 3600), points: 5));
-        Assert.Contains("\"tip\":\"Needs 1 survival point, you have 0\"", View(Brew(remain: 3600), points: 0));
-        Assert.Contains("\"tip\":\"Finish now for 3 survival points\"", View(Brew(remain: 10 * 3600), points: 5));
+        Assert.Contains("\"ok\":false,\"why\":\"Need 3, have 2\"", json);
     }
 
     [Fact]
@@ -433,8 +477,6 @@ public class OverviewViewTests
         var json = View(Brew(remain: 0) with { State = MachineState.Idle }, points: 0);
 
         Assert.Contains("\"group\":\"idle\"", json);
-        Assert.Contains("\"idleTitle\":\"Idle\"", json);
-        Assert.Contains("\"needYou\":\"\"", json);
     }
 
     [Fact]
@@ -453,35 +495,13 @@ public class OverviewViewTests
     }
 
     [Fact]
-    public void The_head_counts_the_machines_at_home_and_those_waiting_on_the_player()
+    public void Away_from_home_the_view_lists_nothing()
     {
-        var rows = new[]
-        {
-            Brew(remain: 60),
-            Brew(remain: 0) with { Id = 8, State = MachineState.Finished },
-            Brew(remain: 0) with { Id = 9, State = MachineState.Idle },
-            Brew(remain: 0) with { Id = 10, State = MachineState.OutOfFuel },
-        };
-        var json = OverviewView.Write(new MachineRead.Home(rows, 38), English);
+        var json = OverviewView.Of(new MachineRead.Away(), English, Speeds).Changes(null)!;
 
-        Assert.Contains("\"atHome\":\"4 at home\"", json);
-        Assert.Contains("\"needYou\":\"2 need you\"", json);
-        Assert.Contains("\"points\":\"38\"", json);
-    }
-
-    [Fact]
-    public void With_nothing_waiting_the_head_does_not_say_none_need_you()
-    {
-        Assert.Contains("\"needYou\":\"\"", View(Brew(remain: 60), points: 1));
-    }
-
-    [Fact]
-    public void Away_from_home_the_window_says_so_and_lists_nothing()
-    {
-        var json = OverviewView.Write(new MachineRead.Away(), English);
-
-        Assert.Contains("\"note\":\"Machines are listed at home only.\"", json);
-        Assert.Contains("\"rows\":[]", json);
+        Assert.Contains("\"home\":false", json);
+        Assert.Contains("\"order\":[]", json);
+        Assert.DoesNotContain("\"rows\"", json);
     }
 
     [Fact]
@@ -502,23 +522,17 @@ public class OverviewViewTests
 
     private static MachineRow Brew(double remain) => new(MachineKind.Brewing, 7, "Barrel", null, MachineState.Running, remain, CanRush: true);
 
-    [Fact]
-    public void A_finished_dish_or_brew_has_a_collect_button()
-    {
-        Assert.Contains("\"collect\":\"Collect\"", View(Finished(MachineKind.Cooking), points: 0));
-        Assert.Contains("\"collect\":\"Collect\"", View(Finished(MachineKind.Brewing), points: 0));
-        Assert.Contains("\"collect\":\"收取\"", View(Finished(MachineKind.Cooking), points: 0, English with { IsChinese = true }));
-    }
-
     // The game queues a walk-and-take-out only for a stove and a brewing barrel; the others are emptied in their panels.
     [Fact]
     public void Only_a_finished_dish_or_brew_can_be_collected()
     {
-        Assert.Contains("\"collect\":\"\"", View(Brew(remain: 3600), points: 0));
-        Assert.Contains("\"collect\":\"\"", View(Finished(MachineKind.Shredder), points: 0));
-        Assert.Contains("\"collect\":\"\"", View(Finished(MachineKind.DyeVat), points: 0));
-        Assert.Contains("\"collect\":\"\"", View(Finished(MachineKind.Drone), points: 0));
-        Assert.Contains("\"collect\":\"\"", View(Finished(MachineKind.Plants), points: 0));
+        Assert.Contains("\"collect\":true", View(Finished(MachineKind.Cooking), points: 0));
+        Assert.Contains("\"collect\":true", View(Finished(MachineKind.Brewing), points: 0));
+        Assert.Contains("\"collect\":false", View(Brew(remain: 3600), points: 0));
+        Assert.Contains("\"collect\":false", View(Finished(MachineKind.Shredder), points: 0));
+        Assert.Contains("\"collect\":false", View(Finished(MachineKind.DyeVat), points: 0));
+        Assert.Contains("\"collect\":false", View(Finished(MachineKind.Drone), points: 0));
+        Assert.Contains("\"collect\":false", View(Finished(MachineKind.Plants), points: 0));
     }
 
     [Fact]
@@ -531,5 +545,47 @@ public class OverviewViewTests
 
     private static MachineRow Finished(MachineKind kind) => new(kind, 5, "", null, MachineState.Finished, null, CanRush: false);
 
-    private static string View(MachineRow row, int? points, ViewSettings? settings = null) => OverviewView.Write(new MachineRead.Home(new[] { row }, points), settings ?? English);
+    private static string View(MachineRow row, int? points, ViewSettings? settings = null) => OverviewView.Of(new MachineRead.Home(new[] { row }, points), settings ?? English, Speeds).Changes(null)!;
+}
+
+// ===== Settings changed in the window =====
+
+public class SettingChangeTests
+{
+    private static SettingChange? Parse(string message) => (OverviewCommand.Parse("slmod|machinespeed|set|" + message) as OverviewCommand.Set)?.Change;
+
+    [Fact]
+    public void Each_setting_is_read_with_its_value()
+    {
+        Assert.Equal(new SettingChange.PresetTo(Preset.Relaxed), Parse("preset|Relaxed"));
+        Assert.Equal(new SettingChange.MachineSpeedTo(MachineKind.Brewing, 2.5f), Parse("speed|brew|2.5"));
+        Assert.Equal(new SettingChange.AmountTo(Amount.FridgeStrength, 0.1f), Parse("FridgeStrength|0.1"));
+        Assert.Equal(new SettingChange.CookingFuelTo(0), Parse("fuel|0"));
+        Assert.Equal(new SettingChange.RushPriceTo(0.01f), Parse("rushprice|0.01"));
+        Assert.Equal(new SettingChange.SwitchTo(SpeedSwitch.FinishClock, true), Parse("FinishClock|on"));
+        Assert.Equal(new SettingChange.SwitchTo(SpeedSwitch.Toasts, false), Parse("Toasts|off"));
+    }
+
+    // Anything else would be saved as a value the player did not pick.
+    [Theory]
+    [InlineData("preset|Zq")]
+    [InlineData("preset|1")]
+    [InlineData("speed|brew|0.1")]
+    [InlineData("speed|brew|100001")]
+    [InlineData("speed|brew|2,5")]
+    [InlineData("speed|brew|NaN")]
+    [InlineData("speed|generator|2")]
+    [InlineData("speed|zq|2")]
+    [InlineData("BrewingOutput|0.5")]
+    [InlineData("EquipmentWear|-1")]
+    [InlineData("HarvestOutput|101")]
+    [InlineData("fuel|21")]
+    [InlineData("rushprice|0")]
+    [InlineData("Toasts|maybe")]
+    [InlineData("Zq|on")]
+    [InlineData("fuel")]
+    public void A_value_the_setting_does_not_take_changes_nothing(string message)
+    {
+        Assert.Null(Parse(message));
+    }
 }

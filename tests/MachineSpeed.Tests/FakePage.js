@@ -59,6 +59,16 @@ var FakeElement = class {
 
   get firstChild() { return this.children.length ? this.children[0] : null; }
 
+  get lastChild() { return this.children.length ? this.children[this.children.length - 1] : null; }
+
+  get nextSibling() {
+    var siblings = this.parentElement ? this.parentElement.children : [];
+
+    return siblings[siblings.indexOf(this) + 1] || null;
+  }
+
+  get ownerDocument() { return document; }
+
   // In the page while some ancestor is a document's head or body.
   get isConnected() {
     for (var element = this; element; element = element.parentElement) {
@@ -97,6 +107,8 @@ var FakeElement = class {
   getAttribute(name) { return this.hasAttribute(name) ? this.attrs[name] : null; }
 
   setAttribute(name, value) { this.attrs[name] = String(value); }
+
+  removeAttribute(name) { delete this.attrs[name]; }
 
   addEventListener(type, listener) {
     (this.listeners[type] = this.listeners[type] || []).push(listener);
@@ -224,7 +236,7 @@ function descendantsOf(roots) {
 }
 
 // href is the page's address; the Toolkit's page check skips a document without one, as it skips the about:blank a new
-// iframe holds first. defaultView is the page's window, where a game page keeps its draw functions and state.
+// iframe holds first.
 var FakeDocument = class {
   constructor(href) {
     this.head = new FakeElement('head');
@@ -283,12 +295,12 @@ window.vuplex = {
   postMessage: function (message) { posted.push(message); }
 };
 
-// The game showing its HUD: a fresh CoreUI1 iframe in Root.html with the tool column the bag and phone buttons sit in.
+// The in-game HUD: a CoreUI1 iframe whose tool column already holds the game's bag button.
 function openHud() {
   var frame = document.body.appendChild(new FakeElement('iframe'));
   var column = new FakeElement('div');
 
-  frame.src = 'https://game.local/UI/CoreUI/CoreUI1.html';
+  frame.src = 'https://game.local/UI/CoreUI1/CoreUI1.html';
   frame.contentDocument = new FakeDocument(frame.src);
   column.className = 'vertical-tools';
   column.appendChild(new FakeElement('button'));
@@ -339,11 +351,52 @@ function panel() {
   return document.getElementById('mso-root');
 }
 
-// The first button in the window for an action, or for an action and its arguments.
+// Whether the player can see the element: nothing it sits in is hidden.
+function isShown(element) {
+  for (var node = element; node; node = node.parentElement) {
+    if (node.style.display === 'none') return false;
+  }
+
+  return true;
+}
+
+// The text of the element that the player can see.
+function shownText(element) {
+  if (element.style.display === 'none') return '';
+
+  return element.text + element.children.map(shownText).join('');
+}
+
+// The first button the player can see in the window for an action, or for an action and its arguments.
 function panelButton(action, args) {
-  return document.querySelectorAll('[data-act]').filter(function (node) {
-    return node.getAttribute('data-act') === action && (args === undefined || node.getAttribute('data-args') === args);
-  })[0];
+  return panelButtons(action).filter(function (node) { return args === undefined || node.getAttribute('data-args') === args; })[0];
+}
+
+function panelButtons(action) {
+  return document.querySelectorAll('[data-act]').filter(function (node) { return node.getAttribute('data-act') === action && isShown(node); });
+}
+
+function field(name) {
+  return document.querySelectorAll('input').filter(function (node) { return node.getAttribute('data-field') === name; })[0];
+}
+
+// An event of any type, bubbling from the target as focusin, focusout and input do in a browser.
+function fire(target, type, extra) {
+  var isStopped = false;
+  var event = { type: type, target: target, stopPropagation: function () { isStopped = true; } };
+
+  Object.keys(extra || {}).forEach(function (key) { event[key] = extra[key]; });
+
+  for (var node = target; node && !isStopped; node = node.parentElement) {
+    (node.listeners[type] || []).slice().forEach(function (listener) { listener(event); });
+  }
+}
+
+// Typing into a text box: it takes focus, its value changes, and the page hears the input.
+function type(input, text) {
+  fire(input, 'focusin');
+  input.value = text;
+  fire(input, 'input');
 }
 
 // A click as the game's click-through delivers one: dispatched on whatever is under the pointer, greyed buttons
@@ -355,4 +408,23 @@ function click(target) {
   for (var node = target; node && !isStopped; node = node.parentElement) {
     (node.listeners.click || []).slice().forEach(function (listener) { listener(event); });
   }
+}
+
+// Everything a node and the nodes inside it show, as one string, so two drawings can be compared whole.
+function drawingOf(node) {
+  return node.tagName + '#' + node.id + '.' + node.className + JSON.stringify(node.attrs) + JSON.stringify(node.style) + (node.src || '') + (node.disabled ? '!' : '') +
+    '[' + node.text + '](' + node.children.map(drawingOf).join(',') + ')';
+}
+
+// The game's click-through tells the game only where these are, skipping disabled ones (webui-core.js:126, 140-145); a
+// click anywhere else on a page goes on to the world behind it. An element is covered when it or something around it
+// is registered.
+var REGISTERED = ['.unity-interactive', 'button', 'input', 'select', 'a', '[data-interactive]'];
+
+function isCoveredForClicks(element) {
+  for (var node = element; node; node = node.parentElement) {
+    if (!node.disabled && REGISTERED.some(function (selector) { return node.matches(selector); })) return true;
+  }
+
+  return false;
 }

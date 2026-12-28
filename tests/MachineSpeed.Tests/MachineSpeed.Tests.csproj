@@ -15,6 +15,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\MachineSpeed\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\PageWords.cs" Link="Toolkit\PageWords.cs" />
     <Compile Include="$(ToolkitSrc)\Core\JoinTexts.cs" Link="Toolkit\JoinTexts.cs" />
     <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
@@ -25,6 +26,8 @@
     <EmbeddedResource Include="..\..\src\MachineSpeed\overview.js" LogicalName="MachineSpeed.overview.js" Link="overview.js" />
     <EmbeddedResource Include="..\..\src\MachineSpeed\page.js" LogicalName="MachineSpeed.page.js" Link="page.js" />
     <EmbeddedResource Include="$(ToolkitSrc)\api.js" LogicalName="ExiledToolkit.api.js" Link="Toolkit\api.js" />
+    <EmbeddedResource Include="$(ToolkitSrc)\text.js" LogicalName="ExiledToolkit.text.js" Link="Toolkit\text.js" />
+    <EmbeddedResource Include="$(ToolkitSrc)\look.js" LogicalName="ExiledToolkit.look.js" Link="Toolkit\look.js" />
     <EmbeddedResource Include="FakePage.js" LogicalName="MachineSpeed.Tests.FakePage.js" />
   </ItemGroup>
 

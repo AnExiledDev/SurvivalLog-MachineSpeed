@@ -35,40 +35,6 @@
       "zh": "生存点",
       "text": "Points de survie"
     },
-    "MachineSpeed.OverviewTexts.AtHome": {
-      "en": "{0} at home",
-      "zh": "基地里 {0} 台",
-      "text": "{0} à la maison"
-    },
-    "MachineSpeed.OverviewTexts.NeedYou": {
-      "en": "{0} need you",
-      "zh": "{0} 台待处理",
-      "text": "{0} à traiter",
-      "counts": {
-        "one": "{0} à traiter",
-        "other": "{0} à traiter"
-      }
-    },
-    "MachineSpeed.OverviewTexts.NeedsSection": {
-      "en": "Needs you",
-      "zh": "待处理",
-      "text": "À traiter"
-    },
-    "MachineSpeed.OverviewTexts.WorkingSection": {
-      "en": "Working",
-      "zh": "进行中",
-      "text": "En marche"
-    },
-    "MachineSpeed.OverviewTexts.IdleSection": {
-      "en": "Idle",
-      "zh": "闲置",
-      "text": "Inactif"
-    },
-    "MachineSpeed.OverviewTexts.ToClose": {
-      "en": "to close",
-      "zh": "关闭",
-      "text": "pour fermer"
-    },
     "MachineSpeed.OverviewTexts.Running": {
       "en": "Running now",
       "zh": "运行中",
@@ -188,39 +154,6 @@
       "zh": "{0} 株生长中，{1} 株可收获",
       "text": "{0} en croissance, {1} à récolter"
     },
-    "MachineSpeed.OverviewTexts.RushLabel": {
-      "en": "Rush",
-      "zh": "加速完成",
-      "text": "Accélérer"
-    },
-    "MachineSpeed.OverviewTexts.RushTip.One": {
-      "en": "Finish now for {0} survival point",
-      "zh": "花费 {0} 生存点立即完成",
-      "text": "Finir maintenant pour {0} point de survie"
-    },
-    "MachineSpeed.OverviewTexts.RushTip.Many": {
-      "en": "Finish now for {0} survival points",
-      "zh": "花费 {0} 生存点立即完成",
-      "text": "Finir maintenant pour {0} points de survie",
-      "counts": {
-        "one": "Finir maintenant pour {0} point de survie",
-        "other": "Finir maintenant pour {0} points de survie"
-      }
-    },
-    "MachineSpeed.OverviewTexts.RushTooFewTip.One": {
-      "en": "Needs {0} survival point, you have {1}",
-      "zh": "需要 {0} 生存点，你有 {1}",
-      "text": "Il faut {0} point de survie, vous en avez {1}"
-    },
-    "MachineSpeed.OverviewTexts.RushTooFewTip.Many": {
-      "en": "Needs {0} survival points, you have {1}",
-      "zh": "需要 {0} 生存点，你有 {1}",
-      "text": "Il faut {0} points de survie, vous en avez {1}",
-      "counts": {
-        "one": "Il faut {0} point de survie, vous en avez {1}",
-        "other": "Il faut {0} points de survie, vous en avez {1}"
-      }
-    },
     "MachineSpeed.OverviewTexts.RushTooFewShort": {
       "en": "Need {0}, have {1}",
       "zh": "需要 {0}，拥有 {1}",
@@ -254,11 +187,6 @@
       "en": "Rush failed, nothing was spent",
       "zh": "加速完成失败，未花费生存点",
       "text": "Échec de l'accélération, aucun point dépensé"
-    },
-    "MachineSpeed.OverviewTexts.CollectLabel": {
-      "en": "Collect",
-      "zh": "收取",
-      "text": "Récupérer"
     },
     "MachineSpeed.OverviewTexts.CollectQueued": {
       "en": "Going to collect from {0}",
@@ -384,6 +312,21 @@
       "en": "+{0}d {1}",
       "zh": "+{0}天 {1}",
       "text": "+{0} j {1}"
+    },
+    "MachineSpeed.OverviewTexts.Saved": {
+      "en": "Setting saved.",
+      "zh": "设置已保存。",
+      "text": "Réglage enregistré."
+    },
+    "MachineSpeed.OverviewTexts.NotSaved": {
+      "en": "That setting could not be saved.",
+      "zh": "无法保存这项设置。",
+      "text": "Impossible d'enregistrer ce réglage."
+    },
+    "MachineSpeed.OverviewTexts.Idle": {
+      "en": "Idle",
+      "zh": "闲置",
+      "text": "Inactif"
     },
     "MachineSpeed.about.Name": {
       "en": "Machine Speed",
@@ -524,6 +467,352 @@
       "en": "Show the game time a job will be done instead of the time it has left, in the Machines window and in the timers over plants, brewing barrels and dye vats.",
       "zh": "在「机器总览」窗口以及植物、酿酒桶和染料桶上方的计时中，显示任务完成时的游戏时间，而不是剩余时间。",
       "text": "Affiche l'heure du jeu à laquelle un travail sera fini au lieu du temps restant, dans la fenêtre « Machines » et sur les minuteurs au-dessus des plantes, des tonneaux de brassage et des cuves à teinture."
+    },
+    "MachineSpeed.OverviewTexts.Page.tabSettings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "Paramètres"
+    },
+    "MachineSpeed.OverviewTexts.Page.needs": {
+      "en": "Needs you",
+      "zh": "待处理",
+      "text": "À traiter"
+    },
+    "MachineSpeed.OverviewTexts.Page.working": {
+      "en": "Working",
+      "zh": "进行中",
+      "text": "En marche"
+    },
+    "MachineSpeed.OverviewTexts.Page.all": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Tous"
+    },
+    "MachineSpeed.OverviewTexts.Page.allMachines": {
+      "en": "All machines",
+      "zh": "所有机器",
+      "text": "Toutes les machines"
+    },
+    "MachineSpeed.OverviewTexts.Page.nextDone": {
+      "en": "Next to finish",
+      "zh": "下一个完成",
+      "text": "Prochaine à finir"
+    },
+    "MachineSpeed.OverviewTexts.Page.nothingRunning": {
+      "en": "Nothing is running.",
+      "zh": "没有正在运行的机器。",
+      "text": "Aucune machine en marche."
+    },
+    "MachineSpeed.OverviewTexts.Page.kinds": {
+      "en": "Machines at home",
+      "zh": "基地里的机器",
+      "text": "Machines à la maison"
+    },
+    "MachineSpeed.OverviewTexts.Page.find": {
+      "en": "Search by machine, product or room",
+      "zh": "按机器、产物或房间搜索",
+      "text": "Chercher une machine, un produit ou une pièce"
+    },
+    "MachineSpeed.OverviewTexts.Page.noMatch": {
+      "en": "No machines match.",
+      "zh": "没有符合的机器。",
+      "text": "Aucune machine ne correspond."
+    },
+    "MachineSpeed.OverviewTexts.Page.rush": {
+      "en": "Rush",
+      "zh": "加速完成",
+      "text": "Accélérer"
+    },
+    "MachineSpeed.OverviewTexts.Page.collect": {
+      "en": "Collect",
+      "zh": "收取",
+      "text": "Récupérer"
+    },
+    "MachineSpeed.OverviewTexts.Page.collectAll": {
+      "en": "Collect all",
+      "zh": "全部收取",
+      "text": "Tout récupérer"
+    },
+    "MachineSpeed.OverviewTexts.Page.toClose": {
+      "en": "to close",
+      "zh": "关闭",
+      "text": "pour fermer"
+    },
+    "MachineSpeed.OverviewTexts.Page.preset": {
+      "en": "Preset",
+      "zh": "预设",
+      "text": "Préréglage"
+    },
+    "MachineSpeed.OverviewTexts.Page.presetNote": {
+      "en": "Sets every machine's speed at once. Pick Custom to set them one by one.",
+      "zh": "一次设置所有机器的速度。选择「自定义」可以逐台设置。",
+      "text": "Règle la vitesse de toutes les machines d'un coup. Choisissez « Personnalisé » pour les régler une par une."
+    },
+    "MachineSpeed.OverviewTexts.Page.Custom": {
+      "en": "Custom",
+      "zh": "自定义",
+      "text": "Personnalisé"
+    },
+    "MachineSpeed.OverviewTexts.Page.Default": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "Par défaut"
+    },
+    "MachineSpeed.OverviewTexts.Page.Relaxed": {
+      "en": "Relaxed",
+      "zh": "轻松",
+      "text": "Tranquille"
+    },
+    "MachineSpeed.OverviewTexts.Page.Fast": {
+      "en": "Fast",
+      "zh": "快速",
+      "text": "Rapide"
+    },
+    "MachineSpeed.OverviewTexts.Page.Instant": {
+      "en": "Instant",
+      "zh": "立即完成",
+      "text": "Instantané"
+    },
+    "MachineSpeed.OverviewTexts.Page.speeds": {
+      "en": "Machine speeds",
+      "zh": "机器速度",
+      "text": "Vitesse des machines"
+    },
+    "MachineSpeed.OverviewTexts.Page.speedsNote": {
+      "en": "1x is the game's normal speed.",
+      "zh": "1x 是游戏的正常速度。",
+      "text": "1x est la vitesse normale du jeu."
+    },
+    "MachineSpeed.OverviewTexts.Page.runsAt": {
+      "en": "Runs at {0}",
+      "zh": "当前速度 {0}",
+      "text": "Tourne à {0}"
+    },
+    "MachineSpeed.OverviewTexts.Page.amounts": {
+      "en": "Amounts",
+      "zh": "数量",
+      "text": "Quantités"
+    },
+    "MachineSpeed.OverviewTexts.Page.amountsNote": {
+      "en": "1x is the game's normal amount.",
+      "zh": "1x 是游戏的正常数量。",
+      "text": "1x est la quantité normale du jeu."
+    },
+    "MachineSpeed.OverviewTexts.Page.ShredderOutput": {
+      "en": "Shredder output",
+      "zh": "粉碎机产出",
+      "text": "Production du broyeur"
+    },
+    "MachineSpeed.OverviewTexts.Page.ShredderOutputNote": {
+      "en": "Items from each item it shreds.",
+      "zh": "每粉碎一件物品得到的物品。",
+      "text": "Objets donnés par objet broyé."
+    },
+    "MachineSpeed.OverviewTexts.Page.RationPressOutput": {
+      "en": "Ration Press output",
+      "zh": "口粮压制机产出",
+      "text": "Production de la presse à rations"
+    },
+    "MachineSpeed.OverviewTexts.Page.RationPressOutputNote": {
+      "en": "Ration blocks and crumbs from each batch.",
+      "zh": "每批做出的口粮块和碎屑。",
+      "text": "Blocs de ration et miettes à chaque fournée."
+    },
+    "MachineSpeed.OverviewTexts.Page.BrewingOutput": {
+      "en": "Bottles per brew",
+      "zh": "每次酿造的瓶数",
+      "text": "Bouteilles par brassin"
+    },
+    "MachineSpeed.OverviewTexts.Page.BrewingOutputNote": {
+      "en": "Bottles you get from the same ingredients.",
+      "zh": "同样的原料得到的瓶数。",
+      "text": "Bouteilles obtenues avec les mêmes ingrédients."
+    },
+    "MachineSpeed.OverviewTexts.Page.CompostOutput": {
+      "en": "Compost made",
+      "zh": "堆肥产出",
+      "text": "Compost produit"
+    },
+    "MachineSpeed.OverviewTexts.Page.CompostOutputNote": {
+      "en": "Extra compost is lost when the bin is full.",
+      "zh": "堆肥箱装满后，多出的堆肥会丢失。",
+      "text": "Le compost en trop est perdu quand le bac est plein."
+    },
+    "MachineSpeed.OverviewTexts.Page.HarvestOutput": {
+      "en": "Crops per harvest",
+      "zh": "每次收获的作物",
+      "text": "Plantes par récolte"
+    },
+    "MachineSpeed.OverviewTexts.Page.HarvestOutputNote": {
+      "en": "Seeds are not changed.",
+      "zh": "种子数量不变。",
+      "text": "Le nombre de graines ne change pas."
+    },
+    "MachineSpeed.OverviewTexts.Page.BarrelCapacity": {
+      "en": "Largest brew",
+      "zh": "单次酿造上限",
+      "text": "Taille maximale d'un brassin"
+    },
+    "MachineSpeed.OverviewTexts.Page.BarrelCapacityNote": {
+      "en": "The most bottles one brew can make. They still need enough ingredients.",
+      "zh": "一次酿造最多能出的瓶数，仍需足够的原料。",
+      "text": "Le plus de bouteilles qu'un brassin peut donner. Il faut toujours assez d'ingrédients."
+    },
+    "MachineSpeed.OverviewTexts.Page.RobotCharging": {
+      "en": "Robot charging",
+      "zh": "机器人充电",
+      "text": "Charge des robots"
+    },
+    "MachineSpeed.OverviewTexts.Page.RobotChargingNote": {
+      "en": "How fast robots charge.",
+      "zh": "机器人充电的速度。",
+      "text": "Vitesse de charge des robots."
+    },
+    "MachineSpeed.OverviewTexts.Page.FridgeStrength": {
+      "en": "Fridges and freezers",
+      "zh": "冰箱和冰柜",
+      "text": "Réfrigérateurs et congélateurs"
+    },
+    "MachineSpeed.OverviewTexts.Page.FridgeStrengthNote": {
+      "en": "At 2x, food in them spoils half as fast.",
+      "zh": "2x 时，其中的食物腐烂速度减半。",
+      "text": "À 2x, la nourriture s'y gâte deux fois moins vite."
+    },
+    "MachineSpeed.OverviewTexts.Page.EquipmentWear": {
+      "en": "Defense wear",
+      "zh": "防御装置损耗",
+      "text": "Usure des défenses"
+    },
+    "MachineSpeed.OverviewTexts.Page.EquipmentWearNote": {
+      "en": "Durability defense devices lose to wear and attacks.",
+      "zh": "防御装置因损耗和攻击失去的耐久。",
+      "text": "Durabilité que les défenses perdent avec l'usure et les attaques."
+    },
+    "MachineSpeed.OverviewTexts.Page.options": {
+      "en": "Options",
+      "zh": "选项",
+      "text": "Options"
+    },
+    "MachineSpeed.OverviewTexts.Page.fuel": {
+      "en": "Cooking fuel",
+      "zh": "烹饪燃料",
+      "text": "Combustible de cuisson"
+    },
+    "MachineSpeed.OverviewTexts.Page.fuelNote": {
+      "en": "How much fuel each dish uses. Presets do not change it.",
+      "zh": "每道菜消耗的燃料。预设不会改动它。",
+      "text": "Combustible utilisé par plat. Les préréglages n'y changent rien."
+    },
+    "MachineSpeed.OverviewTexts.Page.none": {
+      "en": "None",
+      "zh": "不消耗",
+      "text": "Aucune"
+    },
+    "MachineSpeed.OverviewTexts.Page.autoStart": {
+      "en": "Start the shredder by itself",
+      "zh": "自动启动粉碎机",
+      "text": "Démarrer le broyeur tout seul"
+    },
+    "MachineSpeed.OverviewTexts.Page.autoStartNote": {
+      "en": "An idle shredder starts when you put items into it.",
+      "zh": "向闲置的粉碎机放入物品时，它会自动开始。",
+      "text": "Un broyeur inactif démarre quand vous y mettez des objets."
+    },
+    "MachineSpeed.OverviewTexts.Page.follow": {
+      "en": "Follow day length",
+      "zh": "跟随昼夜时长",
+      "text": "Suivre la durée du jour"
+    },
+    "MachineSpeed.OverviewTexts.Page.followNote": {
+      "en": "Machines keep the same pace in real time when the Day Length mod changes how long a day is.",
+      "zh": "「昼夜时长」模组改变一天的长度时，机器在现实时间里的节奏保持不变。",
+      "text": "Les machines gardent le même rythme en temps réel quand le mod Day Length change la durée du jour."
+    },
+    "MachineSpeed.OverviewTexts.Page.toasts": {
+      "en": "Show a notice when a machine finishes",
+      "zh": "机器完成时显示通知",
+      "text": "Afficher une notification quand une machine a fini"
+    },
+    "MachineSpeed.OverviewTexts.Page.toastsNote": {
+      "en": "Also when a drone comes back or a generator runs out of fuel.",
+      "zh": "无人机返回或发电机燃料耗尽时也会显示。",
+      "text": "Aussi quand un drone revient ou qu'un générateur n'a plus de combustible."
+    },
+    "MachineSpeed.OverviewTexts.Page.clock": {
+      "en": "Show when jobs will be done",
+      "zh": "显示完成时间",
+      "text": "Afficher l'heure de fin"
+    },
+    "MachineSpeed.OverviewTexts.Page.clockNote": {
+      "en": "Shows the finish time first instead of the time left, here and above plants, brewing barrels and dye vats.",
+      "zh": "优先显示完成时间而不是剩余时间，在此窗口以及植物、酿酒桶和染料桶上方都生效。",
+      "text": "Affiche d'abord l'heure de fin au lieu du temps restant, ici et au-dessus des plantes, des tonneaux de brassage et des cuves à teinture."
+    },
+    "MachineSpeed.OverviewTexts.Page.rushPrice": {
+      "en": "Rush price",
+      "zh": "加速完成的花费",
+      "text": "Prix de l'accélération"
+    },
+    "MachineSpeed.OverviewTexts.Page.rushPriceNote": {
+      "en": "Survival Points for each game hour a job has left, at least 1 in all.",
+      "zh": "任务每剩余一个游戏小时花费的生存点，每次至少 1 点。",
+      "text": "Points de survie par heure de jeu restante, 1 au minimum en tout."
+    },
+    "MachineSpeed.OverviewTexts.CollectingAll.One": {
+      "en": "Going to collect from {0} machine",
+      "zh": "前往 {0} 台机器收取",
+      "text": "En route pour récupérer dans {0} machine"
+    },
+    "MachineSpeed.OverviewTexts.CollectingAll.Many": {
+      "en": "Going to collect from {0} machines",
+      "zh": "前往 {0} 台机器收取",
+      "text": "En route pour récupérer dans {0} machines",
+      "counts": {
+        "one": "En route pour récupérer dans {0} machine",
+        "other": "En route pour récupérer dans {0} machines"
+      }
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.atHome.One": {
+      "en": "{0} machine at home",
+      "zh": "基地里 {0} 台机器",
+      "text": "{0} machine à la maison"
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.atHome.Many": {
+      "en": "{0} machines at home",
+      "zh": "基地里 {0} 台机器",
+      "text": "{0} machines à la maison",
+      "counts": {
+        "one": "{0} machine à la maison",
+        "other": "{0} machines à la maison"
+      }
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.cost.One": {
+      "en": "{0} point",
+      "zh": "{0} 点",
+      "text": "{0} point"
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.cost.Many": {
+      "en": "{0} points",
+      "zh": "{0} 点",
+      "text": "{0} points",
+      "counts": {
+        "one": "{0} point",
+        "other": "{0} points"
+      }
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.needYou.One": {
+      "en": "{0} needs you",
+      "zh": "{0} 台待处理",
+      "text": "{0} à traiter"
+    },
+    "MachineSpeed.OverviewTexts.PageCounts.needYou.Many": {
+      "en": "{0} need you",
+      "zh": "{0} 台待处理",
+      "text": "{0} à traiter",
+      "counts": {
+        "one": "{0} à traiter",
+        "other": "{0} à traiter"
+      }
     }
   }
 }

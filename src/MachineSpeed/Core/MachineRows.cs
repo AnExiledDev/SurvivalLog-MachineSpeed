@@ -59,9 +59,12 @@ public abstract record Contents
 /// generator), already at the machine's speed; null when the game does not time it. CanRush is the game side's say
 /// that this machine has a safe way to be finished now. TotalSeconds is the whole job at the same speed, for the
 /// progress bar; null when the game does not say. Icon is the game's web icon for the machine, relative to the WebUI
-/// folder; empty when it has none.
+/// folder; empty when it has none. ProductIcon is the same for what it makes, and Room is the game's name for the room the
+/// machine stands in.
 /// </summary>
-public sealed record MachineRow(MachineKind Kind, long Id, string Name, Contents? Contents, MachineState State, double? RemainSeconds, bool CanRush, double? TotalSeconds = null, string Icon = "")
+public sealed record MachineRow(
+    MachineKind Kind, long Id, string Name, Contents? Contents, MachineState State, double? RemainSeconds, bool CanRush, double? TotalSeconds = null, string Icon = "",
+    string ProductIcon = "", string Room = "")
 {
     /// <summary>How much of the job is done, 0 to 1; null when the row is not running a job of known length.</summary>
     public double? Progress => (State is MachineState.Running or MachineState.Paused) && RemainSeconds is { } remain && TotalSeconds is { } total && total > 0 && double.IsFinite(remain) && double.IsFinite(total)

@@ -19,13 +19,13 @@ namespace MachineSpeed;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.machinespeed";
-    private const string Version = "0.9.12";
+    private const string Version = "0.10.0";
     private const string Section = "Machines";
     private const string ActionSpeedConfig = "com.dev.survivallog.actionspeed.cfg";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings and UI size all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.38.0";
+    private const string ToolkitVersion = ">=0.51.0";
 
     private const string LogFileName = "machine-speed.log";
 
@@ -83,7 +83,7 @@ public sealed class Plugin : BasePlugin
         DyeVatPatch.Apply(hooks, log);
         CompostPatch.Apply(log);
         ShredderAutoStart.Apply(hooks, log);
-        AmountPatches.Apply(this, hooks, log);
+        var amounts = AmountPatches.Apply(this, hooks, log);
         HourJobs.ReportFailuresTo(hooks);
         TimerPage.Start(log);
 
@@ -110,7 +110,10 @@ public sealed class Plugin : BasePlugin
         }, cooking, cookingFuel);
         LiveSettings.Watch(followDayLength, DayLengthWorld.Use);
         LiveSettings.Watch(shredderAutoStart, ShredderAutoStart.Use);
-        Overview.Install(this, Config, hooks, log);
+        Overview.Install(this, Config, hooks, speeds, new SpeedEntries(
+            preset, cookingFuel, shredderAutoStart, followDayLength, amounts,
+            (MachineKind.Shredder, shredder), (MachineKind.RationPress, rationPress), (MachineKind.FeedGrinder, feedGrinder), (MachineKind.DyeVat, dyeVat), (MachineKind.Brewing, brewing),
+            (MachineKind.Cooking, cooking), (MachineKind.Plants, plantGrowth), (MachineKind.Compost, compost), (MachineKind.Drone, droneTrips)), log);
         StartClock(log);
     }
 

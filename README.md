@@ -22,9 +22,10 @@ Each machine has its own speed. 2 means a job takes half the game time, 0.5 mean
 - **Shredder auto-start**: with `ShredderAutoStart` on, an idle shredder starts by itself when you put items into it.
 - **Follow Day Length**: if you use the Day Length mod, `FollowDayLength` keeps machines working at the same real-time pace on longer or shorter days.
 - **Amounts**: you can get more out of the shredder, Ration Press, brewing barrels, compost bins and harvests, make bigger brews, charge robots faster, make fridges and freezers keep food longer and cut the wear on defense devices. See the Amounts section of [CONFIG.md](CONFIG.md).
-- **Machines window**: a Machines button in the tool column lists every machine at home with its picture, what it is making, the time left and when it finishes. Machines that need you come first and say what to do, then working ones with a progress bar, then idle ones. The button shows how many machines are working and how many need you. Esc closes the window.
+- **Machines window**: a Machines button in the tool column lists every machine at home with its picture, its room, what it is making, the time left and when it finishes. Machines that need you come first and say what to do, then working ones with a progress bar, then idle ones. The button shows how many machines are working and how many need you. You can show one kind of machine, or search by machine, product or room. Esc closes the window.
+- **Settings tab**: the window's Settings tab changes the preset, each machine's speed, the amounts and the other options while you play. It shows how fast each machine runs right now.
 - **Rush**: a Rush button in the Machines window finishes a running job right away for survival points. You set the cost with `RushPointsPerHour`, 0.25 points per game hour left by default, and a rush always costs at least 1 point. Compost bins, plants, generators and paused jobs can't be rushed.
-- **Collect**: a finished dish or brew has a Collect button in the Machines window. Your survivor finishes what they're doing, then walks to the stove or brewing barrel and takes it out. Other machines are emptied at the machine as usual.
+- **Collect**: a finished dish or brew has a Collect button in the Machines window. Your survivor finishes what they're doing, then walks to the stove or brewing barrel and takes it out. Collect all does it for every finished dish and brew. Other machines are emptied at the machine as usual.
 - **UI size**: the UI size setting in Exiled's Toolkit (`UiScale`) makes the Machines window bigger or smaller, as long as it still fits on the screen. The Machines button stays the same size as the game's buttons. Machine Speed has its own `UiScale` under Interface if you want a different size for this mod. At 0, the default, it follows the Toolkit's size.
 - **Done notices**: a notice pops up when a machine finishes, a drone comes back or a generator runs out of fuel. Click it to open the Machines window.
 - **Finish clock**: `FinishClock` shows the game time a job finishes instead of the time left.
@@ -40,7 +41,7 @@ Machine Speed doesn't write any data of its own into your save and doesn't edit 
 
 All settings are listed in [CONFIG.md](CONFIG.md).
 
-The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 ## Known issues
 
@@ -58,9 +59,9 @@ The mod's text follows the game's language: English, Chinese, Korean, Japanese, 
 
 ## Requirements
 
-- Survival Log 1.2.24806. A game update can break the mod until it is updated.
+- Survival Log 1.2.25264. A game update can break the mod until it is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
-- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.38.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.51.0 or newer. Machine Speed doesn't load without it. It shows the done notices and Machine Speed's other messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the Machines window.
 - Optional: Day Length, for `FollowDayLength`.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 

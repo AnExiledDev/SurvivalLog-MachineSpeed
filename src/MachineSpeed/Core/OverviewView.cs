@@ -10,54 +10,124 @@ namespace MachineSpeed.Core;
 public readonly record struct ViewSettings(bool IsChinese, double RushPointsPerHour, bool IsFinishClock, long NowSeconds);
 
 /// <summary>
-/// The Machines window as page.js draws it, written as JSON. The page keeps no rules of its own: every label, time and
-/// whether a Rush button is pressable is decided here.
+/// The Machines window as overview.js draws it: a few small parts and one piece of JSON for each machine. The window is
+/// opened with all of it and then sent only what changed, so one finished machine does not send the whole home again.
+/// Names, states, times and whether a Rush button is pressable are decided here; the page has the labels.
 /// </summary>
-public static class OverviewView
+public sealed class OverviewView
 {
-    public static string Write(MachineRead read, ViewSettings settings)
+    private readonly IReadOnlyList<(string Name, string Json)> _parts;
+    private readonly IReadOnlyList<(string Key, string Json)> _rows;
+    private readonly Dictionary<string, string> _rowsByKey;
+
+    private OverviewView(IReadOnlyList<(string, string)> parts, IReadOnlyList<(string Key, string Json)> rows)
     {
-        var json = new StringBuilder("{");
-        var isChinese = settings.IsChinese;
+        _parts = parts;
+        _rows = rows;
+        _rowsByKey = new Dictionary<string, string>(rows.Count);
 
-        Field(json, "title", OverviewTexts.Title.Pick(isChinese));
-        json.Append(',');
-        Field(json, "pointsLabel", OverviewTexts.PointsLabel.Pick(isChinese));
-        json.Append(',');
-        Field(json, "needsTitle", OverviewTexts.NeedsSection.Pick(isChinese));
-        json.Append(',');
-        Field(json, "workingTitle", OverviewTexts.WorkingSection.Pick(isChinese));
-        json.Append(',');
-        Field(json, "idleTitle", OverviewTexts.IdleSection.Pick(isChinese));
-        json.Append(',');
-        Field(json, "toClose", OverviewTexts.ToClose.Pick(isChinese));
+        foreach (var (key, json) in rows) _rowsByKey[key] = json;
+    }
 
-        switch (read)
+    public static OverviewView Of(MachineRead read, ViewSettings settings, SpeedSettings speeds)
+    {
+        var home = read as MachineRead.Home;
+        var ordered = home == null ? Array.Empty<MachineRow>() : MachineList.Ordered(home.Rows);
+        var rows = new (string, string)[ordered.Count];
+        var order = new StringBuilder("[");
+
+        for (var i = 0; i < rows.Length; i++)
         {
-            case MachineRead.Home home:
-                var waiting = MachineList.Count(home.Rows, MachineGroup.Needs);
+            var key = Key(ordered[i]);
+            var json = new StringBuilder(320);
 
-                json.Append(',');
-                Field(json, "atHome", home.Rows.Count == 0 ? "" : OverviewTexts.AtHome.Say(isChinese, home.Rows.Count));
-                json.Append(',');
-                Field(json, "needYou", waiting == 0 ? "" : OverviewTexts.NeedYou.Say(isChinese, waiting));
-                json.Append(',');
-                Field(json, "points", home.Points is { } points ? points.ToString(CultureInfo.InvariantCulture) : "");
-                json.Append(',');
-                Field(json, "note", home.Rows.Count == 0 ? OverviewTexts.Empty.Pick(isChinese) : "");
-                json.Append(",\"rows\":[");
-                Join(json, MachineList.Ordered(home.Rows), row => Row(json, row, home.Points, settings));
-                json.Append(']');
-                break;
-            default:
-                json.Append(",\"atHome\":\"\",\"needYou\":\"\",\"points\":\"\",");
-                Field(json, "note", (read is MachineRead.Away ? OverviewTexts.Away : OverviewTexts.NoGame).Pick(isChinese));
-                json.Append(",\"rows\":[]");
-                break;
+            Row(json, ordered[i], home!.Points, settings);
+            rows[i] = (key, json.ToString());
+            order.Append(i == 0 ? "\"" : ",\"").Append(key).Append('"');
         }
+
+        return new OverviewView(
+            new[]
+            {
+                ("home", home == null ? "false" : "true"),
+                ("points", home?.Points is { } points ? points.ToString(CultureInfo.InvariantCulture) : "null"),
+                ("order", order.Append(']').ToString()),
+                ("speeds", Speeds(speeds)),
+            },
+            rows);
+    }
+
+    /// <summary>What differs from the view sent before, or everything when there was none. Null when nothing does.</summary>
+    public string? Changes(OverviewView? sent)
+    {
+        var json = new StringBuilder(1024);
+
+        for (var i = 0; i < _parts.Count; i++)
+        {
+            if (sent != null && sent._parts[i].Json == _parts[i].Json) continue;
+
+            json.Append(json.Length == 0 ? '{' : ',').Append('"').Append(_parts[i].Name).Append("\":").Append(_parts[i].Json);
+        }
+
+        var hasRows = false;
+
+        foreach (var (key, row) in _rows)
+        {
+            if (sent != null && sent._rowsByKey.TryGetValue(key, out var before) && before == row) continue;
+
+            json.Append(hasRows ? "," : json.Length == 0 ? "{\"rows\":[" : ",\"rows\":[").Append(row);
+            hasRows = true;
+        }
+
+        if (json.Length == 0) return null;
+        if (hasRows) json.Append(']');
 
         return json.Append('}').ToString();
     }
+
+    private static string Speeds(SpeedSettings speeds)
+    {
+        var json = new StringBuilder("{");
+
+        Field(json, "preset", SpeedPlan.Known(speeds.Preset).ToString());
+        json.Append(",\"machines\":[");
+
+        for (var i = 0; i < speeds.Machines.Count; i++)
+        {
+            var machine = speeds.Machines[i];
+
+            json.Append(i == 0 ? "{" : ",{");
+            Field(json, "kind", MachineKinds.Key(machine.Kind));
+            json.Append(',');
+            Field(json, "icon", MachineIcons.KindIcon(machine.Kind));
+            json.Append(",\"own\":").Append(Number(machine.Own)).Append(",\"now\":").Append(Number(machine.Now)).Append('}');
+        }
+
+        json.Append("],\"amounts\":[");
+
+        for (var i = 0; i < speeds.Amounts.Count; i++)
+        {
+            var (amount, value) = speeds.Amounts[i];
+
+            json.Append(i == 0 ? "{" : ",{");
+            Field(json, "name", amount.ToString());
+            json.Append(",\"value\":").Append(Number(value)).Append('}');
+        }
+
+        return json
+            .Append("],\"fuel\":").Append(Number(speeds.CookingFuel))
+            .Append(",\"autoStart\":").Append(Flag(speeds.IsShredderAutoStart))
+            .Append(",\"follow\":").Append(Flag(speeds.IsFollowingDayLength))
+            .Append(",\"toasts\":").Append(Flag(speeds.IsToasting))
+            .Append(",\"clock\":").Append(Flag(speeds.IsFinishClock))
+            .Append(",\"price\":").Append(Number(speeds.RushPointsPerHour))
+            .Append('}')
+            .ToString();
+    }
+
+    private static string Number(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
+
+    private static string Flag(bool value) => value ? "true" : "false";
 
     /// <summary>The key names one machine across refreshes, so the page can keep its row.</summary>
     public static string Key(MachineRow row) => MachineKinds.Key(row.Kind) + "|" + row.Id.ToString(CultureInfo.InvariantCulture);
@@ -71,11 +141,13 @@ public static class OverviewView
         json.Append(',');
         Field(json, "kind", MachineKinds.Key(row.Kind));
         json.Append(',');
-        Field(json, "id", row.Id.ToString(CultureInfo.InvariantCulture));
-        json.Append(',');
         Field(json, "name", OverviewTexts.Name(row, isChinese));
         json.Append(',');
+        Field(json, "room", row.Room);
+        json.Append(',');
         Field(json, "product", OverviewTexts.Product(row.Contents, isChinese));
+        json.Append(',');
+        Field(json, "productIcon", row.ProductIcon);
         json.Append(',');
         Field(json, "state", row.State.ToString().ToLowerInvariant());
         json.Append(',');
@@ -92,9 +164,7 @@ public static class OverviewView
         Clock(json, OverviewTexts.Clock(row, settings.NowSeconds, settings.IsFinishClock, isChinese));
         json.Append(",\"rush\":");
         Rush(json, row, points, settings);
-        json.Append(',');
-        Field(json, "collect", Collecting.Can(row) ? OverviewTexts.CollectLabel.Pick(isChinese) : "");
-        json.Append('}');
+        json.Append(",\"collect\":").Append(Flag(Collecting.Can(row))).Append('}');
     }
 
     // Unread points hide the button rather than show a price the player cannot weigh.
@@ -106,10 +176,10 @@ public static class OverviewView
         switch (plan)
         {
             case RushPlan.Affordable affordable:
-                RushButton(json, OverviewTexts.RushLabel.Pick(isChinese), affordable.Cost, isPressable: true, OverviewTexts.RushTip.Say(isChinese, affordable.Cost), "");
+                RushButton(json, affordable.Cost, isPressable: true, "");
                 break;
             case RushPlan.TooFew tooFew:
-                RushButton(json, OverviewTexts.RushLabel.Pick(isChinese), tooFew.Cost, isPressable: false, OverviewTexts.RushTooFewTip.Say(isChinese, tooFew.Cost, tooFew.Points), OverviewTexts.RushTooFewShort.Say(isChinese, tooFew.Cost, tooFew.Points));
+                RushButton(json, tooFew.Cost, isPressable: false, OverviewTexts.RushTooFewShort.Say(isChinese, tooFew.Cost, tooFew.Points));
                 break;
             default:
                 json.Append("null");
@@ -117,16 +187,11 @@ public static class OverviewView
         }
     }
 
-    // "why" is the short line under a Rush the player cannot afford; the web view draws no hover tips.
-    private static void RushButton(StringBuilder json, string label, int cost, bool isPressable, string tip, string why)
+    // "why" is the short line under a Rush the player cannot afford; the game's web view draws no hover tips.
+    private static void RushButton(StringBuilder json, int cost, bool isPressable, string why)
     {
         json.Append('{');
-        Field(json, "label", label);
-        json.Append(',');
-        Field(json, "cost", cost.ToString(CultureInfo.InvariantCulture));
-        json.Append(",\"ok\":").Append(isPressable ? "true" : "false").Append(',');
-        Field(json, "tip", tip);
-        json.Append(',');
+        json.Append("\"cost\":").Append(cost).Append(",\"ok\":").Append(isPressable ? "true" : "false").Append(',');
         Field(json, "why", why);
         json.Append('}');
     }
@@ -160,17 +225,4 @@ public static class OverviewView
     }
 
     private static void Field(StringBuilder json, string name, string value) => json.Append('"').Append(name).Append("\":").Append(JsText.Literal(value));
-
-    private static void Join<T>(StringBuilder json, IEnumerable<T> items, Action<T> write)
-    {
-        var isFirst = true;
-
-        foreach (var item in items)
-        {
-            if (!isFirst) json.Append(',');
-
-            isFirst = false;
-            write(item);
-        }
-    }
 }
