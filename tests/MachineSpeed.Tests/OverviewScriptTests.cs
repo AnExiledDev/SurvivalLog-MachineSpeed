@@ -335,6 +335,21 @@ public class OverviewWindowTests
     }
 
     [Fact]
+    public void Typing_in_the_search_box_asks_for_the_keyboard_and_closing_gives_it_back()
+    {
+        var page = Opened(View(DoneStove));
+
+        page.Run("type(field('find'), 'stove')");
+
+        Assert.True(page.HasPosted("focus|1"));
+        Assert.False(page.HasPosted("focus|0"));
+
+        page.Close();
+
+        Assert.True(page.HasPosted("focus|0"));
+    }
+
+    [Fact]
     public void Search_finds_a_machine_by_what_it_is_making()
     {
         var page = Opened(View(DoneStove, RunningBarrel));

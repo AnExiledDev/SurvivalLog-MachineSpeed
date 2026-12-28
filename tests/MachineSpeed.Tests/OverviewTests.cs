@@ -588,4 +588,18 @@ public class SettingChangeTests
     {
         Assert.Null(Parse(message));
     }
+
+    [Theory]
+    [InlineData("1", true)]
+    [InlineData("0", false)]
+    public void A_text_box_says_when_it_takes_the_keyboard_and_gives_it_back(string argument, bool isTyping)
+    {
+        Assert.Equal(new OverviewCommand.Focus(isTyping), OverviewCommand.Parse("slmod|machinespeed|focus|" + argument));
+    }
+
+    [Fact]
+    public void A_focus_message_with_any_other_value_is_not_read()
+    {
+        Assert.Null(OverviewCommand.Parse("slmod|machinespeed|focus|2"));
+    }
 }

@@ -16,6 +16,9 @@ public abstract record OverviewCommand
 
     public sealed record Close : OverviewCommand;
 
+    /// <summary>A text box in the window took the keyboard (true) or let it go (false).</summary>
+    public sealed record Focus(bool IsTyping) : OverviewCommand;
+
     public sealed record Ready : OverviewCommand;
 
     public sealed record NoScript : OverviewCommand;
@@ -52,6 +55,7 @@ public abstract record OverviewCommand
         {
             ("toggle", 1) => new Toggle(),
             ("close", 1) => new Close(),
+            ("focus", 2) when parts[1] is "0" or "1" => new Focus(parts[1] == "1"),
             ("ready", 1) => new Ready(),
             ("noscript", 1) => new NoScript(),
             ("timernoscript", 1) => new TimerNoScript(),

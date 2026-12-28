@@ -32,6 +32,7 @@ internal sealed class OverviewSession
     private readonly SpeedsConfig _speeds;
     private SpeedSettings _settings;
 
+    private readonly WebKeyboard _keyboard = new();
     private bool _isOpen;
     private bool _isOpenAsked;
     private OverviewView? _shownView;
@@ -130,6 +131,10 @@ internal sealed class OverviewSession
             case OverviewCommand.Close:
                 Close();
                 break;
+            case OverviewCommand.Focus focus:
+                if (focus.IsTyping) _keyboard.Claim();
+                else _keyboard.Release();
+                break;
             case OverviewCommand.Ready:
                 Reloaded();
                 break;
@@ -172,6 +177,7 @@ internal sealed class OverviewSession
         if (_isOpen)
         {
             _isOpen = false;
+            _keyboard.Release();
             InputGate.Closed(WindowName);
         }
 
@@ -358,6 +364,7 @@ internal sealed class OverviewSession
         if (!_isOpen) return;
 
         _isOpen = false;
+        _keyboard.Release();
         InputGate.Closed(WindowName);
         _page.Close();
     }
