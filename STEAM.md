@@ -5,8 +5,8 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/2-changes-stay.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/machine-speed/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
+[url=https://sldb.core-directive.com/mods/machine-speed/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français / Guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -27,7 +27,7 @@ Base machines keep you waiting in Survival Log. Machine Speed lets you choose ho
 [*][b]Rush and Collect:[/b] finish a running job right away for survival points, or send your survivor to take out a finished dish or brew. Collect all does every one of them.[/*]
 [*][b]Done notices and presets:[/b] a notice when a machine finishes, and presets that set every speed at once.[/*]
 [*][b]Follow Day Length:[/b] with the Day Length mod, machines keep the same real-time pace on longer or shorter days.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -60,7 +60,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\machine-speed.log.
 [*][b]加速完成和收取：[/b]花生存点立即完成正在进行的工作，或让幸存者去取出做好的菜和酒。「全部收取」会依次取出全部成品。[/*]
 [*][b]完成通知和预设：[/b]机器完成时会弹出通知，预设可以一次设置所有速度。[/*]
 [*][b]跟随昼夜时长：[/b]配合 Day Length 模组，白天变长或变短时机器仍保持同样的现实时间节奏。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

@@ -41,7 +41,7 @@ Machine Speed doesn't write any data of its own into your save and doesn't edit 
 
 All settings are listed in [CONFIG.md](CONFIG.md).
 
-The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian, French or Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 ## Known issues
 

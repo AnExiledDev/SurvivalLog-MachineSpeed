@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.10.0
 
 - The Machines window has a new look, the same as Cooking Hub and Crafting Hub. Your survival points, the machine that finishes next and every kind of machine you own are on the left. The machines are in the middle, with their pictures and rooms.
